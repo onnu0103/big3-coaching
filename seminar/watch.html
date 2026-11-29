@@ -300,9 +300,18 @@
   .toc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
   .toc a { display: block; text-align: center; padding: 8px 4px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; line-height: 1.35; }
   .toc a b { display: block; font-family: var(--num); font-size: 20px; color: var(--gold-hi); }
-  .clock { margin: 14px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 900; }
-  .clock span { font-family: var(--num); font-size: 18px; }
+  .clock { margin: 16px 0 0; display: inline-block; padding: 12px 16px 12px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(247,227,163,.5); }
   .clock[hidden] { display: none; }
+  .clock .cd-h { margin: 0; font-size: 13px; font-weight: 900; color: var(--gold-hi); }
+  .clock .cd-t { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; color: #fff; font-size: 13px; font-weight: 900; }
+  .clock .u[hidden] { display: none; }
+  .clock .u b { display: inline-block; min-width: 1.5em; margin-right: 3px; padding: 5px 6px 4px; border-radius: 8px; background: #fff; color: var(--ink); font-family: var(--num); font-size: 30px; font-weight: 700; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+  .clock.last .u b { background: var(--p9-tint); color: var(--p9-ink); }
+  .clock .cd-start { margin: 9px 0 0; font-size: 13px; font-weight: 700; color: #fff; }
+  .clock .cd-start[hidden] { display: none; }
+  .clock.go { animation: cd-in .7s ease-out both; }
+  @keyframes cd-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .clock.go { animation: none; } }
   .closed { margin: 26px 0 0; border-radius: 18px; padding: 20px 18px; background: var(--floor); text-align: center; }
   .closed h2 { margin: 0; font-size: 19px; font-weight: 900; }
   .closed p { margin: 8px 0 0; font-size: 14.5px; }
@@ -333,7 +342,7 @@
     <h1>激キツBIG3を、<br>16週間やり切る方法</h1>
     <p class="sub">何度も筋トレが続かなかった人へ。<br>限界まで追い込まずに、やり切る方法</p>
     <ul class="meta"><li id="len">録画</li><li>章ごとに見られます</li><li id="until">公開は3日間</li></ul>
-    <p class="clock" id="clock" hidden>公開終了まで あと <span id="left"></span></p>
+    <div class="clock" id="clock" role="timer" hidden><p class="cd-h">公開終了まで</p><p class="cd-t"><span class="u" id="u-d"><b id="cd-d">0</b>日</span><span class="u"><b id="cd-h">00</b>時間</span><span class="u"><b id="cd-m">00</b>分</span><span class="u"><b id="cd-s">00</b>秒</span></p><p class="cd-start" id="started" hidden>いま、あなたの視聴期間がスタートしました</p></div>
   </div>
 </header>
 <main>
@@ -377,6 +386,8 @@
    ・締め切りはこの端末に保存（localStorage と Cookie の早いほう）。開き直しても、LINEからもう一度開いても延びない
    ・終わったら、動画をページから取り除く（隠すだけにしない）。動画IDも、ページにそのままは書かない
    ・動画が入るまでは、3日間のカウントを始めない
+   ・残り時間は秒まで表示。初めて開いたときは「いま、あなたの視聴期間がスタートしました」と出す
+   ・?preview=1 を付けると、保存も動画もなしで、今はじめて開いた人の見え方を確認できる
    撮影後に入れるもの：V＝YouTube（限定公開）の動画IDを逆順にしてbase64にしたもの、CH＝各章の開始（秒）、MIN＝長さ（分） */
 (function () {
   var V = "";
@@ -386,7 +397,8 @@
   var DAY = 864e5, JST = 9 * 36e5, KEY = "big3_seminar_deadline_v2", CK = "b3sd";
   var PATH = location.pathname.replace(/[^\/]*\/[^\/]*$/, "");
   function el(id) { return document.getElementById(id); }
-  var player = el("player"), openBox = el("open"), closedBox = el("closed"), clock = el("clock"), left = el("left"), until = el("until"), len = el("len");
+  var player = el("player"), openBox = el("open"), closedBox = el("closed"), clock = el("clock"), until = el("until"), len = el("len");
+  var PREVIEW = /[?&]preview=1(&|$)/.test(location.search);
   var btns = document.querySelectorAll(".jump button");
   var badge = document.querySelector(".hero .badge");
   function perf() { return window.performance && performance.now ? performance.now() : Date.now(); }
@@ -448,23 +460,38 @@
     if (ended || !dl) return;
     var ms = dl - now();
     if (ms <= 0) return close();
-    var h = Math.floor(ms / 36e5), mi = Math.floor(ms % 36e5 / 6e4);
-    left.textContent = h >= 24 ? Math.floor(h / 24) + "日 " + (h % 24) + "時間" : h + "時間 " + mi + "分";
+    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    el("cd-d").textContent = d; el("u-d").hidden = d === 0;
+    el("cd-h").textContent = pad(Math.floor(t % 86400 / 3600)); el("cd-m").textContent = pad(Math.floor(t % 3600 / 60)); el("cd-s").textContent = pad(t % 60);
+    if (ms < DAY) clock.className = "clock last" + (clock.className.indexOf("go") >= 0 ? " go" : "");
     clock.hidden = false;
   }
 
   var m = location.search.match(/[?&]d=(\d+)/), day = m ? Math.min(10, Math.max(8, parseInt(m[1], 10))) : 8;
+  function first() { el("started").hidden = false; clock.className += " go"; }
+  if (PREVIEW) {   // 見た目の確認用：今はじめて開いた人の見え方。保存しない・動画は出さない
+    player.innerHTML = '<p class="ph">プレビューでは、動画は表示されません</p>';
+    if (badge) badge.textContent = "プレビュー（保存されません）";
+    sync(function () {
+      dl = Math.floor((now() + JST) / DAY) * DAY + (11 - day) * DAY - 1000 - JST;
+      until.textContent = label(dl); first(); tick(); setInterval(tick, 1000);
+    });
+    return;
+  }
   player.innerHTML = '<p class="ph">' + (V ? "読み込み中…" : "セミナー動画は、撮影後にここに入ります") + '</p>';
   if (!V && badge) badge.textContent = "動画セミナー　準備中";
   sync(function () {
     dl = stored();
+    var isNew = !dl && !!V;
     if (!dl && V) dl = Math.floor((now() + JST) / DAY) * DAY + (11 - day) * DAY - 1000 - JST;  // 10日目の23:59:59（日本時間）
     if (!dl) return;
     keep(dl);
     if (now() >= dl) return close();
     until.textContent = label(dl);
+    if (isNew) first();
     tick(); load(0, false);
-    setInterval(tick, 30000);
+    setInterval(tick, 1000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && !ended) sync(tick); });
   });
 })();
