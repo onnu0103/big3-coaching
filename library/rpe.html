@@ -91,7 +91,7 @@
   .pl { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-index: 1; }
   .pl i { display: block; width: 30px; border-radius: 6px; background: var(--c); box-shadow: inset -5px 0 0 rgba(0,0,0,.16); }
   .pl b { font-family: var(--num); font-size: 20px; line-height: 28px; height: 28px; }
-  .marks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 14px 0 0; padding: 0 4px; font-size: 12.5px; font-weight: 700; line-height: 1.35; text-align: center; }
+  .marks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 14px 0 0; padding: 0 4px; font-size: 11.5px; font-weight: 700; line-height: 1.35; text-align: center; }
   .marks span { padding: 6px 2px; border-top: 3px solid var(--c); }
   .marks .gap { border-top-color: transparent; }
 
@@ -174,11 +174,12 @@
         <div class="pl" style="--c:var(--p10)"><i style="height:124px"></i><b class="num">10</b></div>
       </div>
       <div class="marks">
-        <span style="--c:var(--p6)">卒業まで<br>ここまで</span>
+        <span class="gap"></span>
+        <span style="--c:var(--p7)">卒業前<br>上限</span>
         <span class="gap"></span>
         <span class="gap"></span>
-        <span style="--c:var(--p85)">卒業後の<br>上限</span>
-        <span style="--c:var(--p9);grid-column:span 2">ここまで来たら<br>重さを下げる</span>
+        <span style="--c:var(--p9)">卒業後<br>上限</span>
+        <span style="--c:var(--p10)">超えたら<br>下げる</span>
       </div>
     </section>
 
@@ -186,12 +187,12 @@
       <h2 id="s2">週ごとのMAXの決め方</h2>
       <p>85%の日の結果で、次の週のMAXが決まります。</p>
       <ul class="max">
-        <li><span class="ic" style="--c:var(--p6)" aria-hidden="true">▲</span><div><b>MAXを上げる</b><span>3セットとも5回できて、どのセットもRPE8.5まで。ベンチは+2.5kg、スクワットとデッドリフトは+5kg。ベンチは週2回の85%の日が、両方そろったとき。</span></div></li>
+        <li><span class="ic" style="--c:var(--p6)" aria-hidden="true">▲</span><div><b>MAXを上げる</b><span>3セットとも5回できて、どのセットもRPE9まで。ベンチは+2.5kg、スクワットとデッドリフトは+5kg。ベンチは週2回の85%の日が、両方そろったとき。</span></div></li>
         <li><span class="ic" style="--c:#8D96A6" aria-hidden="true">■</span><div><b>MAXはそのまま</b><span>5回に届かなかった、または途中で重さを下げた。</span></div></li>
-        <li><span class="ic" style="--c:var(--p9)" aria-hidden="true">▼</span><div><b>MAXを下げる</b><span>RPE9以上になった。ベンチは−2.5kg、スクワットとデッドリフトは−5kg。</span></div></li>
+        <li><span class="ic" style="--c:var(--p9)" aria-hidden="true">▼</span><div><b>MAXを下げる</b><span>RPE9を超えた（9.5以上）。ベンチは−2.5kg、スクワットとデッドリフトは−5kg。</span></div></li>
       </ul>
       <div class="stop">
-        <p><b>セットの途中で、RPE8.5を超えそうなら</b><br>次のセットから2.5〜5kg下げる。その週はMAXを上げない。</p>
+        <p><b>セットの途中で、RPE9を超えそうなら</b><br>次のセットから2.5〜5kg下げる。その週はMAXを上げない。</p>
         <p><b>フォームが崩れたら</b><br>5回に届かなくても、そのセットはそこで終える。</p>
       </div>
     </section>
@@ -224,12 +225,12 @@
 <script>
 (function () {
   var R = {
-    "6":   { c: "var(--p6)",  h: "余力を残せています", n: ["卒業ラインを満たすまでは、この重さまで（初心者のターン）", "卒業してからは、プログラムの重さのままでOK"] },
-    "7":   { c: "var(--p7)",  h: "まだ余裕があります", n: ["重さはこのままで、5回をきれいに", "85%の日に3セットとも5回できたら、次の週はMAXを上げる"] },
-    "8":   { c: "var(--p8)",  h: "ちょうどいいキツさです", n: ["重さはこのままで続ける", "85%の日に3セットとも5回できたら、次の週はMAXを上げる"] },
-    "8.5": { c: "var(--p85)", h: "ここが上限です", n: ["重さはこのままでOK", "卒業してからは、どのセットもここまでに収める", "85%の日に3セットとも5回できたら、次の週はMAXを上げる"] },
-    "9":   { c: "var(--p9)",  h: "キツすぎます", n: ["次のセットから2.5〜5kg下げる", "この週はMAXを上げない", "次の週はMAXを下げる（ベンチ−2.5kg、スクワット・デッドリフト−5kg）"] },
-    "10":  { c: "var(--p10)", h: "限界まで行きました", n: ["このセットはここまで。次のセットから2.5〜5kg下げる", "この週はMAXを上げない", "次の週はMAXを下げる（ベンチ−2.5kg、スクワット・デッドリフト−5kg）"] }
+    "6":   { c: "var(--p6)",  h: "余力を残せています", n: ["卒業前：このままでOK（RPE7まで）", "卒業後：プログラムの重さのままでOK"] },
+    "7":   { c: "var(--p7)",  h: "まだ余裕があります", n: ["卒業前：ここが上限。この重さまで（初心者のターン）", "卒業後：重さはこのままで、5回をきれいに", "85%の日に3セットとも5回できたら、次の週はMAXを上げる"] },
+    "8":   { c: "var(--p8)",  h: "ちょうどいいキツさです", n: ["卒業前：上限（RPE7）を超えています。次のセットから軽くする", "卒業後：重さはこのままで続ける", "85%の日に3セットとも5回できたら、次の週はMAXを上げる"] },
+    "8.5": { c: "var(--p85)", h: "しっかりキツいです", n: ["卒業前：次のセットから軽くする", "卒業後：重さはこのままでOK", "85%の日に3セットとも5回できたら、次の週はMAXを上げる"] },
+    "9":   { c: "var(--p9)",  h: "ここが上限です", n: ["卒業前：次のセットから軽くする", "卒業後：どのセットもここまでに収める", "85%の日に3セットとも5回できたら、次の週はMAXを上げる"] },
+    "10":  { c: "var(--p10)", h: "上限を超えました", n: ["このセットはここまで。次のセットから2.5〜5kg下げる", "この週はMAXを上げない", "卒業後：次の週はMAXを下げる（ベンチ−2.5kg、スクワット・デッドリフト−5kg）"] }
   };
   var box = document.getElementById("result");
   var buttons = document.querySelectorAll(".choices button");

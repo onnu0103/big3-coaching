@@ -167,9 +167,9 @@
 <script>
 "use strict";
 const MODE = "post";
-const D = {"days":[{"n":1,"name":"ベンチ重め","items":[["bench",85],["squat",70],["abs","acc"]]},{"n":2,"name":"デッド重め","items":[["deadlift",85],["lateral","acc"],["calf","acc"]]},{"n":3,"name":"中くらい","items":[["bench",70],["squat",70],["pullup","acc"],["curl","acc"]]},{"n":4,"name":"ベンチ重め","items":[["bench",85],["deadlift",60],["lateral","acc"],["abs","acc"]]},{"n":5,"name":"軽め","items":[["bench",60],["pullup","acc"],["lateral","acc"],["curl","acc"],["calf","acc"]]},{"n":6,"name":"スクワット重め","items":[["squat",85],["bench",70],["pullup","acc"],["curl","acc"]]},{"n":7,"name":"休み","items":[]}],"acc":{"pullup":"5〜10","lateral":"12〜20","curl":"8〜12","calf":"10〜15","abs":"10〜20"},"rpe":[[6,"あと4回できた"],[6.5,"あと3〜4回できた"],[7,"あと3回できた"],[7.5,"あと2〜3回できた"],[8,"あと2回できた"],[8.5,"あと1〜2回できた"],[9,"あと1回できた"],[10,"もう1回もできない（限界）"]],"maxf":{"5":1.35,"5.5":1.33,"6":1.31,"6.5":1.29,"7":1.27,"7.5":1.25,"8":1.23,"8.5":1.21,"9":1.19,"9.5":1.18,"10":1.16},"rpeCap":7,"p5":{"5":73.9,"5.5":75.1,"6":76.2,"6.5":77.4,"7":78.6,"7.5":79.9,"8":81.1,"8.5":82.4,"9":83.7,"9.5":85.0,"10":86.3},"sets":3,"reps":5,"accSets":3};
-const RPE_CAP = D.rpeCap;                       /* どのセットも、ここまで */
-const PRE_PCT = D.p5[String(RPE_CAP)];          /* 卒業前の目安：5回でRPE7になる重さ＝MAXの78.6% */
+const D = {"days":[{"n":1,"name":"ベンチ重め","items":[["bench",85],["squat",70],["abs","acc"]]},{"n":2,"name":"デッド重め","items":[["deadlift",85],["lateral","acc"],["calf","acc"]]},{"n":3,"name":"中くらい","items":[["bench",70],["squat",70],["pullup","acc"],["curl","acc"]]},{"n":4,"name":"ベンチ重め","items":[["bench",85],["deadlift",60],["lateral","acc"],["abs","acc"]]},{"n":5,"name":"軽め","items":[["bench",60],["pullup","acc"],["lateral","acc"],["curl","acc"],["calf","acc"]]},{"n":6,"name":"スクワット重め","items":[["squat",85],["bench",70],["pullup","acc"],["curl","acc"]]},{"n":7,"name":"休み","items":[]}],"acc":{"pullup":"5〜10","lateral":"12〜20","curl":"8〜12","calf":"10〜15","abs":"10〜20"},"rpe":[[6,"あと4回できた"],[6.5,"あと3〜4回できた"],[7,"あと3回できた"],[7.5,"あと2〜3回できた"],[8,"あと2回できた"],[8.5,"あと1〜2回できた"],[9,"あと1回できた"]],"maxf":{"5":1.35,"5.5":1.33,"6":1.31,"6.5":1.29,"7":1.27,"7.5":1.25,"8":1.23,"8.5":1.21,"9":1.19,"9.5":1.18,"10":1.16},"rpeCapPre":7,"rpeCapPost":9,"p5":{"5":73.9,"5.5":75.1,"6":76.2,"6.5":77.4,"7":78.6,"7.5":79.9,"8":81.1,"8.5":82.4,"9":83.7,"9.5":85.0,"10":86.3},"sets":3,"reps":5,"accSets":3};
+const RPE_CAP = MODE === "pre" ? D.rpeCapPre : D.rpeCapPost;   /* どのセットも、ここまで（卒業前RPE7・卒業後RPE9） */
+const PRE_PCT = D.p5[String(D.rpeCapPre)];                       /* 卒業前の目安：5回でRPE7になる重さ＝MAXの78.6% */
 const BIG3 = ["squat", "bench", "deadlift"];
 const SHORT = { squat: "スクワット", bench: "ベンチ", deadlift: "デッド" };
 const NAME = { squat: "スクワット", bench: "ベンチプレス", deadlift: "デッドリフト" };
@@ -318,7 +318,7 @@ document.getElementById("rpeList").innerHTML = D.rpe.map(([r, t]) => {
   const [c, tc] = rpeTone(r);
   return '<li class="' + (r > RPE_CAP ? "over" : "") + '"><span class="rp" style="--c:' + c + ";--t:" + tc + '">' + r2(r) + "</span><span>" + esc(t) + "</span>" +
     (r === RPE_CAP ? '<span class="lim">ここまで</span>' : "") + "</li>";
-}).join("");
+}).join("") + '<li class="over"><span class="rp" style="--c:var(--p10)">9.5以上</span><span>このプログラムでは使いません</span></li>';
 
 /* ---- 下のメモとリンク ---- */
 const NOTES = MODE === "pre" ? [
