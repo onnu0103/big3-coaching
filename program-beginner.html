@@ -542,6 +542,16 @@
   .mnote.tmp { color: var(--gold-ink); }
   .linkbtn { all: unset; color: var(--link); font-weight: 700; text-decoration: underline; cursor: pointer; }
   .linkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* 11/29 使ってみて直したところ */
+  .svyturn { margin: 6px 0 14px; padding: 14px; border-radius: 14px; background: var(--gold-tint); }
+  .svyturn p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.7; color: var(--ink); }
+  .svyturn .btn { margin: 0; }
+  .warn-novice { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--gold-tint); font-size: 14px; line-height: 1.7; color: var(--ink); }
+  .warn-novice a { color: var(--link); font-weight: 700; }
+  .set.ask-rpe .f.rpe select { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .set.ask-rpe::after { content: "RPE（あと何回できたか）を選んでください"; grid-column: 1 / -1; flex-basis: 100%; padding: 0 0 2px 50px; font-size: 12.5px; font-weight: 700; color: var(--gold-ink); }
+  .prestart { margin: 18px 4px 6px; font-size: 14px; line-height: 1.7; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
@@ -580,8 +590,8 @@ const CONFIG = {
   pdfUrl: "program.pdf",                  // PDF版（同じフォルダに置く）
   termsUrl: "terms.html",                 // 利用規約（同じフォルダに置く）
   privacyUrl: "privacy.html",             // プライバシーポリシー（同じフォルダに置く）
-  form3dUrl: "",                          // 3Dのフォーム見本を公開したらURLを入れる
-  videos: {                               // 教材動画のURL（空欄なら「準備中」と表示）
+  form3dUrl: "library/form-videos.html",  // 3Dのフォーム見本（種目ごとの場所へ飛ぶ）
+  videos: {                               // 本人の実演動画のURL（空欄なら出さない）
     squat: "", bench: "", deadlift: "",
     pullup: "", lateral: "", curl: "", calf: "", abs: ""
   }
@@ -775,6 +785,7 @@ function svyMax(lift, sv) {
   const r = SVY.ratio[sv.sex][lift], t = SVY.mix[sv.exp];
   return round05(sv.bw * (r[0] + (r[1] - r[0]) * t) * SVY.ageF[sv.age]);
 }
+const svyNovice = () => !!(S.svy && (S.svy.exp === "0" || S.svy.exp === "1"));
 const svyStart = mx => Math.max(20, Math.floor(round05(mx) * 0.6 / 2.5 + 1e-9) * 2.5);
 const maxSrc = l => (S.maxIn[l] && S.maxIn[l].src) || "";
 /* 補助の目安（質問の答えから） */
@@ -918,8 +929,9 @@ function rpeOptions(sel, blank) {
 }
 function videoLinks(lift) {
   const v = CONFIG.videos[lift];
-  return (v ? '<a href="' + esc(v) + '" target="_blank" rel="noopener">教材動画を見る</a>' : '<span class="muted">教材動画（準備中）</span>') +
-    (CONFIG.form3dUrl ? '<a href="' + esc(CONFIG.form3dUrl) + '" target="_blank" rel="noopener">3Dで動きを見る</a>' : "");
+  const id3 = { abs: "crunch" }[lift] || lift;
+  return (v ? '<a href="' + esc(v) + '" target="_blank" rel="noopener">教材動画を見る</a>' : "") +
+    (CONFIG.form3dUrl ? '<a href="' + esc(CONFIG.form3dUrl) + "#" + id3 + '" target="_blank" rel="noopener">3Dで動きを見る</a>' : "");
 }
 function formTips(lift) {
   return '<details class="tips"><summary>フォームのポイント</summary><ul>' +
@@ -991,7 +1003,7 @@ function renderToday() {
   if (!saveOk) h += '<p class="savewarn">このブラウザでは記録を保存できません。プライベートブラウズを切ると保存できます。</p>';
   h += tryCard() + lineCard();
   if (!S.start && MODE === "post") { app.innerHTML = h + '<div class="nightwrap bleed">' + chooseCard() + svyCard() + startCard(true) + "</div>" + fine(); return; }
-  if (!S.start) h += '<div class="nightwrap bleed">' + svyCard() + startCard() + "</div>";
+  if (!S.start) { app.innerHTML = h + '<div class="nightwrap bleed">' + svyCard() + startCard() + "</div>" + '<p class="prestart">開始日を決めて「この日から始める」を押すと、ここに今日のメニューが出ます。</p>' + fine(); return; }
   h += gradNote();
   h += '<section class="dayhead bleed">' + modeSwitch() + '<p class="phase">' + esc(phaseLine()) + "</p>";
   h += '<div class="dayline"><button class="arrow" type="button" data-step="-1" aria-label="前の日"' + (w === 1 && d === 1 ? " disabled" : "") + '>‹</button>' +
@@ -1044,7 +1056,7 @@ function renderToday() {
 }
 
 function setRow(it, i, v, inner) {
-  return '<div class="set" data-key="' + it.lift + ":" + i + '"' + (it.acc ? ' data-acc="1"' : "") + ">" +
+  return '<div class="set' + (!it.acc && (it.pre || it.pct0 === 85) && v.done && v.rpe == null ? " ask-rpe" : "") + '" data-key="' + it.lift + ":" + i + '"' + (it.acc ? ' data-acc="1"' : "") + ">" +
     '<button class="mark" type="button" aria-pressed="' + !!v.done + '" aria-label="' + (i + 1) + 'セット目を終えた"><span class="n">' + (i + 1) + "</span>" + CHECK_SVG + "</button>" + inner + "</div>";
 }
 function exBlock(it, k, lg) {
@@ -1086,7 +1098,7 @@ function exBlock(it, k, lg) {
       h += setRow(it, i, v,
         '<label class="f kg"><input type="text" inputmode="decimal" data-f="kg" class="' + (!hasKg && sug != null ? "sug" : "") + '" value="' + esc(kgVal) + '" aria-label="' + (i + 1) + 'セット目の重さ"><span>kg</span></label>' +
         '<label class="f reps"><input type="text" inputmode="numeric" data-f="reps" value="' + esc(v.reps == null ? 5 : v.reps) + '" aria-label="' + (i + 1) + 'セット目の回数"><span>回</span></label>' +
-        '<label class="f rpe"><select data-f="rpe" aria-label="' + (i + 1) + 'セット目のRPE">' + rpeOptions(v.rpe != null ? v.rpe : row.rpe, false) + "</select></label>");
+        '<label class="f rpe"><select data-f="rpe" aria-label="' + (i + 1) + 'セット目のRPE">' + rpeOptions(v.rpe != null ? v.rpe : "", true) + "</select></label>");
     });
     h += "</div>";
   } else {
@@ -1139,14 +1151,15 @@ function refreshEx(exEl) {
 }
 function startCard(exp) {
   return '<section class="start"><h2>' + (exp ? "もうできるよ！という人はこちら" : "開始日とMAXを決めましょう") + "</h2>" +
+    (exp && svyNovice() ? '<p class="warn-novice">経験が半年未満と答えています。いきなりMAXの85%は重すぎることがあるので、<a href="' + PAGE.pre + '">初心者のターン</a>から始めてください。</p>' : "") +
     (exp ? "<p>BIG3のフォームが身についている人向けです。開始日とMAXを入れると、今日から、MAXから出した重さで進めます（初心者のターンはとばします）。</p>"
-      : "<p>開始日から数えて、今日のメニューを出します。MAXを入れると、毎日の重さが自動で決まります。最初は「初心者のターン」です。始める前に「フォーム」の教材動画と卒業ラインを見ておきましょう。</p>") + startTip() +
+      : "<p>開始日から数えて、今日のメニューを出します。MAXを入れると、毎日の重さが自動で決まります。最初は「初心者のターン」です。始める前に「フォーム」の3D見本と卒業ラインを見ておきましょう。</p>") + startTip() +
     '<div class="row"><label for="startDate" class="ml">開始日</label><input type="date" id="startDate" value="' + ymd(new Date()) + '"></div>' +
     '<p class="mh">MAX（わかる種目だけ）</p>' + (S.svy ? "" : '<p class="note">上の質問に答えると、暫定の数字が入ります。</p>') + '<div class="maxgrid">' +
     BIG3.map(l => '<div class="mrow"><span class="ml">' + esc(P.lifts[l].name) + "</span>" + maxInput(l, S.maxIn[l] ? S.maxIn[l].kg : null, maxSrc(l) === "survey" ? "survey" : "") +
       (maxSrc(l) === "survey" ? '<span class="mnote tmp">暫定（質問から）</span>' : "") + "</div>").join("") + "</div>" +
     '<p class="note">MAXは測らなくて大丈夫です。今の自分で1回挙げられる重さを入れてください。久しぶりの人は、昔の記録ではなく今の力で。' +
-    (exp ? "わからない種目は空欄のままで大丈夫です。あとから、5回できた重さとRPEで出せます。" : "わからない種目は空欄のままで、卒業するときに5回の記録から自動で出します。") + "</p>" +
+    (S.svy ? "質問の答えから、暫定の数字を入れてあります。わかる種目は書きかえてください。" : exp ? "わからない種目は空欄のままで大丈夫です。あとから、5回できた重さとRPEで出せます。" : "わからない種目は空欄のままで、卒業するときに5回の記録から自動で出します。") + "</p>" +
     '<p class="status" data-mmsg role="status"></p><button class="btn wide primary" type="button" id="setStart">この日から始める</button>' +
     (exp || MODE !== "pre" ? "" : '<p class="alt">もうできるよ！という人は、<a href="' + PAGE.post + '">こちら（4ヶ月プログラム）</a></p>') + "</section>";
 }
@@ -1221,7 +1234,7 @@ function renderRules() {
 
 /* ---- フォーム ---- */
 function renderForm() {
-  let h = '<header class="pagehead bleed"><h1>フォームのポイント</h1><p class="lead">BIG3は教材動画でポイントを覚えてから始めましょう。</p></header>';
+  let h = '<header class="pagehead bleed"><h1>フォームのポイント</h1><p class="lead">BIG3は、3Dの見本でポイントを見てから始めましょう。</p></header>';
   h += '<section class="sec"><h2>BIG3 初心者卒業ライン</h2><p class="lead">できているかどうかは、初日から送ってもらう動画で、理学療法士が確かめます。</p><ol class="rules">' +
     P.gradRules.map(x => "<li>" + esc(x) + "</li>").join("") + "</ol>";
   BIG3.forEach(l => {
@@ -1467,9 +1480,10 @@ window.addEventListener("beforeinstallprompt", e => {
 });
 function lineCard() {
   if (!IN_LINE || UI.lineNote) return "";
-  return '<div class="note-card" id="lineNote"><p><b>LINEの中で開いています。</b>ここでつけた記録は、LINEの中にだけ保存されます。ブラウザで開いて「ホーム画面に追加」すると、アプリのように使えます。</p>' +
-    '<div class="btns"><a class="btn small primary" href="' + esc(location.origin + location.pathname + "?openExternalBrowser=1" + (TRY ? "&try=1" : "")) + '">ブラウザで開く</a>' +
-    '<button class="btn small" type="button" id="lineNo">このまま使う</button></div></div>';
+  return '<div class="note-card" id="lineNote"><p><b>LINEの中で開いています。このまま使って大丈夫です。</b>記録は、LINEの中に保存されます。</p>' +
+    '<p class="sm">アプリのように使いたい人は、ブラウザで開いて「ホーム画面に追加」してください。LINEでつけた記録は、「記録」のバックアップで移せます。</p>' +
+    '<div class="btns"><button class="btn small primary" type="button" id="lineNo">このまま使う</button>' +
+    '<a class="btn small" href="' + esc(location.origin + location.pathname + "?openExternalBrowser=1" + (TRY ? "&try=1" : "")) + '">ブラウザで開く</a></div></div>';
 }
 function startTip() {
   if (IN_LINE || TRY) return "";
@@ -1583,7 +1597,7 @@ function svyForm() {
     (S.svy ? '<button class="btn wide" type="button" data-svycancel>答え直すのをやめる</button>' : "");
 }
 function svyResult() {
-  const sv = S.svy, pre = l => S.start ? isPre(l) : MODE === "pre";   /* 経験者のページは、始めるとすぐMAXの%で進む */
+  const sv = S.svy, pre = l => S.start ? isPre(l) : (MODE === "pre" || svyNovice());   /* 経験者のページでも、半年未満なら初心者のターンの数字を出す */   /* 経験者のページは、始めるとすぐMAXの%で進む */
   const who = [svyLabel("sex", sv.sex), svyLabel("age", sv.age), kgText(sv.bw) + "kg", "経験" + svyLabel("exp", sv.exp), "懸垂" + svyLabel("pull", sv.pull)].join("・");
   const big = BIG3.map(l => {
     const src = maxSrc(l), mk = S.maxIn[l] ? S.maxIn[l].kg : null;
@@ -1597,9 +1611,13 @@ function svyResult() {
     return "<tr><th>" + esc(P.lifts[l].name) + "</th><td>" + td + "</td></tr>";
   }).join("");
   const acc = ["pullup", "lateral", "curl", "calf", "abs"].map(l => { const a = accSug(l); return "<tr><th>" + esc(P.lifts[l].name) + "</th><td>" + (a.kg != null ? "ダンベル <b>" + kgText(a.kg) + "</b>kg" : esc(a.short)) + "</td></tr>"; }).join("");
-  return '<p class="who">' + esc(who) + "</p>" +
+  const turn = MODE === "post" && !S.start && svyNovice()
+    ? '<div class="svyturn"><p><b>経験が半年未満なら、「初心者のターン」から始めましょう。</b>フォームが崩れない重さ（RPE7まで）で進めて、理学療法士が動画で卒業を確かめます。答えは、そのまま引き継がれます。</p><a class="btn wide primary" href="' + PAGE.pre + '">初心者のターンで始める</a></div>' : "";
+  const anyPre = BIG3.some(pre);
+  return '<p class="who">' + esc(who) + "</p>" + turn +
     '<table class="svyres"><tbody><tr class="grp"><th colspan="2">BIG3</th></tr>' + big + '<tr class="grp"><th colspan="2">補助の5種目</th></tr>' + acc + "</tbody></table>" +
-    '<p class="note">質問から出した暫定の数字です。卒業前はRPE' + r2(P.gradRpe) + "（あと3回できる）を超えないように。フォームが崩れたら下げてください。記録が入ると、次からは記録をもとに目安が変わります。</p>" +
+    '<p class="note">' + (anyPre ? "質問から出した暫定の数字です。卒業前はRPE" + r2(P.gradRpe) + "（あと3回できる）を超えないように。フォームが崩れたら下げてください。記録が入ると、次からは記録をもとに目安が変わります。"
+      : "質問から出した暫定の数字です。重すぎると感じたら下げてください。85%の日にRPE9を超えたら、MAXは自動で下がります。自分のMAXがわかれば、下の欄で書きかえてください。") + "</p>" +
     '<button class="btn wide" type="button" data-svyedit>答え直す</button>';
 }
 function svyCard(inLog) {
@@ -1681,44 +1699,31 @@ document.addEventListener("click", e => {
 /* ===== 使い方（チュートリアル） ===== */
 const TUT = {
   post: [
-    ["#modesw", "卒業前と卒業後で、ページが分かれています", "卒業した種目は、この「卒業後」のページに出ます。まだの種目は「卒業前」のページで進めます。"],
-    ["#strip", "今日の日が開きます", "開始日から数えて、今日の日が選ばれています。1〜6や「‹ ›」で、ほかの日も見られます。"],
-    ["#check", "まず、体調チェック", "トレーニングの前に、睡眠・疲れ・痛みを入れます。疲れが4以上か、睡眠が5時間未満の日は、自動で軽いメニューになります。"],
-    ["#plan", "今日やることの一覧", "重さは、MAXから自動で出ます。押すと、その種目へ飛びます。"],
-    ["#planh", "見出しを押すと、閉じたり開いたりできます", "どの画面も、見出しを押すと中身を閉じたり開いたりできます。いま使わないところは閉じておけます。"],
+    ["#plan", "今日やることの一覧", "開始日から数えて、今日の日が開いています。重さはMAXから自動で出ます。押すと、その種目へ飛びます。"],
     [".ex .plates", "プレートとウォームアップ", "バーの片側に付けるプレートと、本番の前のウォームアップの重さです。"],
     [".ex .set", "1セット終わったら、丸をタップ", "重さや回数が違ったら、数字を直してから。RPE（あと何回できたか）も選びます。タップすると、休憩タイマーが動きます。"],
-    [".memo", "最後に、日報", "気になったことを書いて「今日の日報をLINEで送る」。記録はこのスマホに保存されます。"],
-    [".tabs", "ほかの画面", "「16週」で週ごとのMAX、「ルール」で決まりごと、「フォーム」で動画とポイント、「記録」でMAXの変更とバックアップ。"],
-    ["#tutBtn", "いつでも見返せます", "この説明は、上の「使い方」から、もう一度見られます。"]
+    [".memo", "最後に、日報", "気になったことを書いて「今日の日報をLINEで送る」。トレーニングの前には、上の体調チェックも入れます。疲れが4以上か、睡眠が5時間未満の日は、自動で軽いメニューになります。"],
+    ["#tutBtn", "いつでも見返せます", "下のボタンで、16週の予定・ルール・フォーム・記録を見られます。見出しを押すと、閉じたり開いたりできます。この説明は、上の「使い方」から、もう一度見られます。"]
   ],
   pre: [
-    ["#modesw", "いまは「卒業前」のページです", "最初は、どの種目も「初心者のターン」から。卒業した種目から、「卒業後」のページへ移ります。"],
-    ["#strip", "今日の日が開きます", "開始日から数えて、今日の日が選ばれています。1〜6や「‹ ›」で、ほかの日も見られます。"],
-    ["#check", "まず、体調チェック", "トレーニングの前に、睡眠・疲れ・痛みを入れます。痛みやしびれがある日は、筋トレを中止して医療機関に相談してください。"],
-    ["#plan", "今日やることの一覧", "卒業前は、どの種目もフォームが崩れない重さで、RPE7まで。5回×3セットです。"],
-    ["#planh", "見出しを押すと、閉じたり開いたりできます", "どの画面も、見出しを押すと中身を閉じたり開いたりできます。いま使わないところは閉じておけます。"],
+    ["#plan", "今日やることの一覧", "開始日から数えて、今日の日が開いています。卒業前は、どの種目もフォームが崩れない重さで、RPE7まで。押すと、その種目へ飛びます。"],
     [".ex .grad", "動画を送って、卒業を確かめます", "BIG3をやった日は、動画をLINEで送ってください。理学療法士から卒業の返信が来たら、「卒業の返信が来たら押す」を2回押します。"],
     [".ex .set", "1セット終わったら、丸をタップ", "重さと回数を入れて、丸をタップ。RPE（あと何回できたか）も選びます。タップすると、休憩タイマーが動きます。"],
-    [".memo", "最後に、日報", "気になったことを書いて「今日の日報をLINEで送る」。記録はこのスマホに保存されます。"],
-    [".tabs", "ほかの画面", "「1週間」で日ごとの種目、「ルール」で決まりごと、「フォーム」で卒業ラインと撮り方、「記録」でMAXとバックアップ。"],
-    ["#tutBtn", "いつでも見返せます", "この説明は、上の「使い方」から、もう一度見られます。"]
+    [".memo", "最後に、日報", "気になったことを書いて「今日の日報をLINEで送る」。トレーニングの前には、上の体調チェックも入れます。痛みやしびれがある日は、筋トレを中止して医療機関に相談してください。"],
+    ["#tutBtn", "いつでも見返せます", "下のボタンで、1週間の予定・ルール・フォーム・記録を見られます。見出しを押すと、閉じたり開いたりできます。この説明は、上の「使い方」から、もう一度見られます。"]
   ]
 };
 const TUT_START = {
   post: [
     [".start.choose", "はじめての人は、こちらから", "ジムが初めての人・久しぶりの人は「初心者のターン」から始めます。フォームが崩れない重さで、RPE7まで進めます。"],
-    ["#svy", "6つの質問で、重さの目安を出す", "体重や筋トレの経験から、8種目の重さの目安を出します。答えると、重さの欄に暫定の数字が入ります。自分のMAXがわかれば、下の欄で書きかえてください。"],
+    ["#svyh", "6つの質問で、重さの目安を出す", "体重や筋トレの経験から、8種目の重さの目安を出します。答えると、重さの欄に暫定の数字が入ります。自分のMAXがわかれば、下の欄で書きかえてください。"],
     ["section.start:not(.choose):not(.svy)", "もうできる人は、開始日とMAXを入れる", "BIG3のフォームが身についている人向けです。開始日とMAX（わからなければ空欄で大丈夫）を入れて、「この日から始める」を押すと、今日のメニューが出ます。"],
-    [".tabs", "ほかの画面", "下のボタンで、16週の予定・ルール・フォーム・記録を見られます。どの画面も、見出しを押すと閉じたり開いたりできます。"],
-    ["#tutBtn", "使い方は、いつでもここから", "この説明は、いちばん上の「使い方」から、もう一度見られます。始めたあとは、今日のメニューの使い方も出ます。"]
+    ["#tutBtn", "使い方は、いつでもここから", "下のボタンで、16週の予定・ルール・フォーム・記録も見られます。この説明は、いちばん上の「使い方」から、もう一度見られます。"]
   ],
   pre: [
-    ["#svy", "まず、6つの質問に答えます", "体重や筋トレの経験から、8種目の重さの目安を出します。答えると、重さの欄に暫定の数字が入ります。"],
-    ["section.start:not(.svy)", "次に、開始日を決めます", "開始日から数えて、今日のメニューを出します。MAXは、質問の答えから暫定の数字が入ります。自分のMAXがわかれば書きかえて、「この日から始める」を押します。"],
-    ["#plan", "始めると、今日のメニューが出ます", "その日にやる種目と重さの一覧です。押すと、その種目へ飛びます。"],
-    [".tabs", "ほかの画面", "下のボタンで、1週間の予定・ルール・フォーム・記録を見られます。どの画面も、見出しを押すと閉じたり開いたりできます。"],
-    ["#tutBtn", "使い方は、いつでもここから", "この説明は、いちばん上の「使い方」から、もう一度見られます。始めたあとは、今日のメニューの使い方も出ます。"]
+    ["#svyh", "まず、6つの質問に答えます", "体重や筋トレの経験から、8種目の重さの目安を出します。答えると、重さの欄に暫定の数字が入ります。"],
+    ["section.start:not(.svy)", "次に、開始日を決めます", "開始日を決めて「この日から始める」を押すと、今日のメニューが出ます。MAXは、質問の答えから暫定の数字が入ります。自分のMAXがわかれば書きかえてください。"],
+    ["#tutBtn", "使い方は、いつでもここから", "下のボタンで、1週間の予定・ルール・フォーム・記録も見られます。この説明は、いちばん上の「使い方」から、もう一度見られます。"]
   ]
 };
 let tutKind = "day";
@@ -1886,6 +1891,7 @@ function toggleSet(setEl) {
     if (rpeIn && v.rpe == null && rpeIn.value !== "") v.rpe = Number(rpeIn.value);
     if (kgIn) kgIn.classList.remove("sug");
   }
+  setEl.classList.toggle("ask-rpe", !!(v.done && rpeIn && v.rpe == null && rpeIn.querySelector('option[value=""]')));
   save();
   const mark = setEl.querySelector(".mark");
   mark.setAttribute("aria-pressed", String(!!v.done));
@@ -2093,7 +2099,7 @@ app.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "sleep") { updateDayParts(); return; }
   const setEl = t.closest(".set");
-  if (setEl && t.dataset.f) { setField(setEl, t.dataset.f, t.value); if (t.dataset.f === "rpe") paintSet(setEl); refreshEx(setEl.closest(".ex")); }
+  if (setEl && t.dataset.f) { setField(setEl, t.dataset.f, t.value); if (t.dataset.f === "rpe") { paintSet(setEl); if (t.value !== "") setEl.classList.remove("ask-rpe"); } refreshEx(setEl.closest(".ex")); }
 });
 
 if (!P) { app.textContent = "プログラムを読み込めませんでした。"; }
