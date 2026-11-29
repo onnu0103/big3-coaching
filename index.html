@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #FFFFFF;
@@ -384,6 +384,159 @@
   @media (min-width: 840px) {
     .coach { max-width: 960px; grid-template-columns: 240px 1fr; gap: 48px; align-items: start; }
   }
+
+  /* ===== 2026年11月 デザイン変更：LINEの特典カードと同じ「夜の紺 × ゴールド」 ===== */
+  :root {
+    --night: #0A1636; --night-2: #12224B; --night-3: #1B2E60;
+    --gold-hi: #F7E3A3; --gold: #E2B84E; --gold-deep: #9A6E17;
+    --goldgrad: linear-gradient(180deg, #FFF4C7 0%, #F6D873 35%, #C99A2E 62%, #F7DF86 82%, #B07F22 100%);
+    --paper: #FFFFFF; --wash: #F2F4F9; --grid: #E4E9F2; --rule: #D6DCE8;
+    --ink: #111B36; --ink-2: #545F79; --on-dark: #E9EDF7; --on-dark-2: #B9C3DC;
+    --redpen: #D7312B; --redpen-tint: #FDEEEC;
+    --font: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --pen: var(--font);
+    --num: "Barlow Condensed", "Noto Sans JP", sans-serif;
+  }
+  body { letter-spacing: 0.01em; }
+  h1, h2 { font-weight: 900; }
+  h2 { font-size: clamp(26px, 6.6vw, 40px); line-height: 1.32; margin-bottom: 22px; }
+  h2::before { content: ""; display: block; width: 46px; height: 5px; border-radius: 3px; background: var(--goldgrad); margin-bottom: 16px; }
+  h3 { font-weight: 900; }
+  .grid-bg { background: none; }
+  .sec { padding: 80px 0; }
+  .pen { font-family: var(--font); font-weight: 700; letter-spacing: 0.01em; }
+
+  /* 暗いセクション */
+  .hero, #goals, #refuse, #final {
+    background: radial-gradient(120% 70% at 88% 0%, rgba(40, 110, 255, 0.30), transparent 55%),
+                radial-gradient(90% 60% at 0% 100%, rgba(255, 190, 60, 0.10), transparent 60%), var(--night);
+    color: var(--on-dark); border: 0;
+  }
+  .hero h1, #goals h2, #refuse h2, #final h2 {
+    background: var(--goldgrad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #goals p, #refuse p, #final p { color: var(--on-dark); }
+
+  /* ボタン */
+  .btn { font-weight: 900; letter-spacing: 0.04em; }
+  .btn-line { box-shadow: 0 10px 24px -10px rgba(0, 135, 60, 0.9); }
+  .hero .btn-line, #final .btn-line { min-height: 62px; font-size: clamp(14.5px, 4.1vw, 17px); padding: 16px 20px; white-space: nowrap; box-shadow: 0 0 0 4px rgba(0, 135, 60, 0.25), 0 14px 30px -12px rgba(0, 0, 0, 0.8); }
+
+  /* ヘッダー */
+  .topbar { background: rgba(10, 22, 54, 0.94); border-bottom: 1px solid rgba(247, 227, 163, 0.18); color: #fff; }
+  .brand { font-size: 17px; font-weight: 900; color: var(--gold-hi); letter-spacing: 0.06em; }
+  .brand small { color: var(--on-dark-2); letter-spacing: 0.02em; }
+
+  /* ヒーロー */
+  .hero { position: relative; overflow: hidden; }
+  .hero-inner { padding: 40px 20px 64px; }
+  .hero h1 { font-size: clamp(36px, 9.6vw, 54px); line-height: 1.24; margin-bottom: 22px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)); }
+  .hero-sub { color: var(--on-dark); font-size: 16px; line-height: 1.9; }
+  .creds { gap: 8px; }
+  .creds li { padding: 9px 12px 9px 38px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(247, 227, 163, 0.22); font-weight: 700; color: #fff; }
+  .creds li::before { left: 14px; top: 1.05em; border-color: var(--gold); }
+  .hero .fn { color: var(--gold-hi); }
+  .hero .quiet-link { color: var(--gold-hi); font-weight: 700; }
+  .hero .micro { color: var(--on-dark-2); }
+  .status { background: transparent; color: var(--gold-hi); border: 1.5px solid rgba(247, 227, 163, 0.6); font-weight: 700; }
+  .hero-visual { position: relative; display: grid; justify-items: center; }
+  .hero-fig { width: min(78%, 330px); height: auto; mix-blend-mode: lighten; opacity: 0.95; margin: -6px 0 -96px; filter: drop-shadow(0 0 40px rgba(60, 120, 255, 0.25)); pointer-events: none; }
+  .hero .log { position: relative; width: 100%; max-width: 440px; }
+  .log-sheet { border: 0; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(247, 227, 163, 0.35); }
+  .hero .log-sheet { color: var(--ink); }
+  .hero .log-rows dt, .hero .log-date, .hero .log-week { color: var(--ink-2); }
+  .log-head { border-bottom-color: var(--night); }
+  .log-title { font-weight: 900; }
+  .log-from { font-family: var(--font); font-weight: 900; font-size: 13px; letter-spacing: 0.06em; }
+  .log-reply { background: var(--redpen-tint); border-radius: 12px; padding: 10px 12px; }
+  .log-reply .pen { font-size: 15.5px; line-height: 1.75; }
+  .hero .log figcaption { color: var(--on-dark-2); text-align: center; }
+
+  /* こんな状態 */
+  .checklist { border: 0; display: grid; gap: 8px; }
+  .checklist li { border: 1.5px solid var(--rule); border-radius: 14px; background: #fff; transition: border-color 0.15s, background 0.15s; }
+  .checklist li:has(.check[aria-pressed="true"]) { border-color: var(--redpen); background: var(--redpen-tint); }
+  .check { padding: 14px 14px; font-weight: 700; }
+  .box { border-color: var(--ink); border-radius: 6px; }
+  .loss { background: var(--night); color: #fff; border-left: 0; border-radius: 16px; padding: 20px 20px; font-weight: 700; line-height: 1.85; box-shadow: inset 4px 0 0 var(--gold); }
+
+  /* 体と重量（暗） */
+  .goals { border: 0; display: grid; gap: 10px; }
+  .goals > div { background: var(--night-2); border: 1px solid rgba(247, 227, 163, 0.25); border-radius: 16px; padding: 18px 18px; }
+  .goals dt { color: var(--gold-hi); font-weight: 900; font-size: 19px; }
+  .goals dd { color: var(--on-dark-2); }
+  #goals .vid video { border: 0; border-radius: 16px; box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8); }
+  #goals .vid figcaption { color: var(--on-dark-2); }
+
+  /* コーチ */
+  .coach-photo { border: 0; border-radius: 20px; background: radial-gradient(90% 70% at 80% 10%, rgba(40, 110, 255, 0.35), transparent 60%), var(--night); color: #fff; padding: 20px; display: grid; place-content: center; gap: 10px; box-shadow: 0 24px 48px -24px rgba(10, 22, 54, 0.7); }
+  .coach-photo .mono { display: grid; place-items: center; width: 132px; height: 132px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6CF 0%, #F2CF6A 35%, #C08F2A 70%, #8E6418 100%); color: var(--night); font-size: 72px; font-weight: 900; line-height: 1; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.35), 0 10px 24px rgba(0, 0, 0, 0.45); }
+  .coach-photo .mono-cap { font-size: 13px; color: var(--on-dark-2); line-height: 1.5; text-align: center; }
+  .coach-photo .mono-cap b { display: block; font-size: 22px; color: var(--gold-hi); letter-spacing: 0.12em; }
+  .ruler .t, .ruler .t-strong, .ruler .t-red, .ruler .t-pen { font-family: var(--num); }
+  .ruler .t { font-size: 14px; }
+  .ruler .t-strong, .ruler .t-red { font-size: 17px; font-weight: 700; }
+  .ruler .t-pen { font-size: 17px; font-weight: 700; fill: var(--redpen); }
+
+  /* 1週間 */
+  .week-sec { background: var(--wash); border: 0; }
+  .week { border: 0; border-radius: 20px; box-shadow: 0 20px 40px -26px rgba(10, 22, 54, 0.55); }
+  .week-days li { border: 0; background: var(--wash); border-radius: 10px; }
+  .week-days .d { font-family: var(--font); font-weight: 900; }
+  .tr { background: var(--night); }
+  .week-x { font-family: var(--num); font-size: 34px; }
+
+  /* 含まれるもの */
+  .ledger { border-top: 3px solid var(--night); }
+  .ledger b { font-family: var(--num); font-size: 26px; font-weight: 700; color: var(--night); }
+  .ledger .total b { font-size: 30px; }
+
+  /* 比較表 */
+  .compare .us { background: #FFF8E3; border-left: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .compare thead .us { background: var(--night); color: var(--gold-hi); border-top: 2px solid var(--night); border-bottom-color: var(--night); }
+  .compare tbody tr:last-child .us { border-bottom: 2px solid var(--gold); }
+  .compare thead th { border-bottom-color: var(--night); }
+
+  /* 正直に言うと（暗） */
+  .refuse-box { background: var(--night-2); border: 1px solid rgba(247, 227, 163, 0.3); border-radius: 16px; color: #fff; }
+  .refuse-box li { border-top-color: rgba(255, 255, 255, 0.12); }
+  .refuse-head { color: var(--gold-hi); }
+  #refuse .pen { color: var(--gold-hi); font-size: 18px; line-height: 1.8; }
+  #refuse .ph { background: rgba(247, 227, 163, 0.2); color: #fff; }
+
+  /* 無料面談 */
+  .price-sec { background: var(--wash); border: 0; }
+  .price { border: 0; border-radius: 20px; box-shadow: 0 20px 40px -26px rgba(10, 22, 54, 0.55); }
+  .consult-list li::before { border-color: #00873C; }
+  .slot-boxes span { border-color: var(--night); border-radius: 6px; }
+  .slot-boxes span.taken { background: var(--night); }
+  .slots-label { font-weight: 900; }
+
+  /* 流れ */
+  .flow li::before { background: var(--night); color: var(--gold-hi); border-color: var(--night); font-family: var(--num); font-size: 19px; line-height: 31px; }
+  .flow li::after { background: var(--gold); opacity: 0.5; }
+
+  /* よくある質問 */
+  .faq summary { font-weight: 900; }
+  .faq summary::after { border-color: var(--gold-deep); }
+
+  /* 最後 */
+  #final { text-align: left; }
+  #final .micro { color: var(--on-dark-2); }
+
+  /* フッター・下の固定ボタン */
+  .foot { background: var(--night-2); border: 0; color: var(--on-dark-2); }
+  .foot a, .legal a { color: var(--gold-hi); }
+  .sticky { background: rgba(10, 22, 54, 0.96); border-top: 1px solid rgba(247, 227, 163, 0.25); }
+
+  @media (min-width: 960px) {
+    .sec { padding: 112px 0; }
+    .hero-inner { grid-template-columns: 1.05fr 0.95fr; padding: 80px 20px 96px; }
+    .hero-fig { width: min(92%, 420px); margin-bottom: -150px; }
+    .goals { grid-template-columns: repeat(3, 1fr); }
+    .goals > div { grid-template-columns: 1fr; }
+  }
+
   @media (min-width: 960px) {
     .sec { padding: 104px 0; }
     .hero-inner { grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 56px; padding: 88px 20px 96px; }
@@ -428,7 +581,9 @@
         <p class="status" data-status>第1期モニター募集中：残り<span data-bind="slotsLeft">5</span>枠（<span data-bind="startMonth">2027年1月</span>開始）</p>
       </div>
 
-      <figure class="log">
+      <div class="hero-visual">
+        <img class="hero-fig" src="library/img/sq_side2.webp" alt="" width="491" height="600" aria-hidden="true">
+        <figure class="log">
         <div class="log-sheet">
           <div class="log-head">
             <span class="log-title">日報</span>
@@ -449,6 +604,7 @@
         </div>
         <figcaption>日報とフィードバックのイメージです。</figcaption>
       </figure>
+      </div>
     </div>
   </section>
 
@@ -488,7 +644,7 @@
 
   <section class="sec" id="coach" aria-labelledby="coach-title">
     <div class="wrap coach">
-      <div class="coach-photo" data-photo>ここに写真<br>（coach.jpg）</div>
+      <div class="coach-photo" data-photo><span class="mono" aria-hidden="true">い</span><span class="mono-cap">理学療法士<b>いどむ</b></span></div>
       <div>
         <h2 id="coach-title">私も、伸び悩んでいました。</h2>
         <p>はじめまして、理学療法士の<span data-bind="coachName">いどむ</span>です。理学療法士として、高齢者や子ども、スポーツ選手まで、300名以上のリハビリに関わってきました。</p>
