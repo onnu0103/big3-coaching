@@ -548,6 +548,10 @@
   .start.safe h2::before { background: var(--p9); }
   .start.safe .btn { margin: 4px 0 0; }
   .fine .safelink { color: inherit; font-weight: 700; margin-left: .3em; }
+  .introchk { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 6px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 13.5px; line-height: 1.6; color: var(--muted); cursor: pointer; }
+  .introchk input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--night); }
+  .introchk b { display: block; font-size: 15px; color: var(--ink); }
+  .introchk:has(input:checked) { border-color: var(--gold); background: var(--gold-tint); }
   .svyturn { margin: 6px 0 14px; padding: 14px; border-radius: 14px; background: var(--gold-tint); }
   .svyturn p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.7; color: var(--ink); }
   .svyturn .btn { margin: 0; }
@@ -707,6 +711,9 @@ function prevDayTired(w, d) {
 /* ---- MAXから重さを出す。その日の重さ＝MAXの%（2.5kg刻みに丸める）。MAXは測らない ---- */
 const baseOf = mx => round05(mx * P.baseRatio);
 const kgAt = (mx, pct) => round25(baseOf(mx) * pct / 100);
+/* 慣らし（開始のときに選ぶ）：1週目はいつもの8割、2週目は9割の重さ。85%の日の重さに届かないので、その2週はMAXが上がらない（RPE9を超えたら下がる） */
+const INTRO = [0.8, 0.9];
+const introF = w => (S.intro && w >= 1 && w <= INTRO.length) ? INTRO[w - 1] : 1;
 /* 卒業前の最初の目安：5回でRPE7になる重さ（RPE表でMAXの78.6%）。上限を超えないように2.5kg刻みで切り下げ */
 const preStart = mx => Math.floor(round05(mx) * P5[P.gradRpe] / 100 / 2.5 + 1e-9) * 2.5;
 function maxFromSet(kg, rpe) {          /* 5回できた重さ×係数＝推定MAX */
@@ -891,17 +898,17 @@ function planDay(w, d) {
       return { lift, acc: false, pre: true, past: !isPre(lift), pct0: x, sets, ease, mk, msrc: maxSrc(lift), start: mk != null ? (maxSrc(lift) === "survey" ? svyStart(mk) : preStart(mk)) : null,
         rows: Array.from({ length: sets }, () => ({ rpe: P.gradRpe })) };
     }
-    const pct = x - (ease ? P.easePct : 0);
+    const fi = introF(w), pct = Math.round((x - (ease ? P.easePct : 0)) * fi);
     const max = maxFor(lift, w);
     const kg = max == null ? null : kgAt(max, pct);
     const mi0 = maxInfo(lift, w);
-    return { lift, acc: false, pre: false, pct0: x, pct, max, msrc: mi0 && mi0.a ? mi0.a.src : "", base: max == null ? null : baseOf(max), kg, sets, ease, rows: Array.from({ length: sets }, () => ({ kg })) };
+    return { lift, acc: false, pre: false, pct0: x, pct, max, msrc: mi0 && mi0.a ? mi0.a.src : "", base: max == null ? null : baseOf(max), kg, sets, ease, intro: fi < 1 ? w : 0, rows: Array.from({ length: sets }, () => ({ kg })) };
   });
 }
 function prescText(it) {
   if (it.acc) return it.reps + "回 × " + it.sets + "セット・RPE" + r2(it.rpe);
   if (it.pre) return "5回 × " + it.sets + "セット・RPE" + r2(P.gradRpe) + "まで（卒業前）";
-  return "5回 × " + it.sets + "セット・MAXの" + it.pct + "%" + (it.ease ? "（疲れの日）" : "");
+  return "5回 × " + it.sets + "セット・MAXの" + it.pct + "%" + (it.intro ? "（慣らし" + it.intro + "週目）" : "") + (it.ease ? "（疲れの日）" : "");
 }
 function dayDone(w, d) {
   if (d === 7) return false;
@@ -1022,6 +1029,7 @@ function renderToday() {
     '<button class="arrow" type="button" data-step="1" aria-label="次の日"' + (w === 16 && d === 7 ? " disabled" : "") + ">›</button></div>";
   if (dt) h += '<p class="date">' + jpDate(dt) + (S.start && ti >= 0 && tp.w === w && tp.d === d ? '<span class="todaychip">今日</span>' : "") + "</p>";
   h += '<ol class="strip" id="strip">' + stripItems(w, d) + "</ol></section>";
+  if (d !== 7 && introF(w) < 1) h += '<p class="advice"><small>慣らし' + w + '週目</small>今週は、いつもの' + Math.round(introF(w) * 10) + '割の重さです。フォームを覚えることを優先しましょう。</p>';
   if (S.start && ti < 0) h += '<p class="advice"><small>開始前</small>開始日は' + jpDate(parseYmd(S.start)) + 'です。あと' + (-ti) + '日。いまはメニューを先に見られます。</p>';
 
   if (d === 7) {
@@ -1128,7 +1136,8 @@ function exBlock(it, k, lg) {
         '<label class="f rpe"><select data-f="rpe" aria-label="' + (i + 1) + 'セット目のRPE">' + rpeOptions(v.rpe != null ? v.rpe : (heavy ? "" : 6), heavy) + "</select></label>");
     }
     h += "</div>";
-    if (it.pct0 === 85 && it.kg != null) h += '<p class="prev up">3セットとも5回・RPE9以内なら、来週のMAXは+' + kgText(P.inc[it.lift]) + "kg。RPEを選んでください。</p>";
+    if (it.pct0 === 85 && it.kg != null && it.intro) h += '<p class="prev">慣らしの週は、MAXは上がりません（RPE9を超えたら下がります）。RPEを選んでください。</p>';
+    else if (it.pct0 === 85 && it.kg != null) h += '<p class="prev up">3セットとも5回・RPE9以内なら、来週のMAXは+' + kgText(P.inc[it.lift]) + "kg。RPEを選んでください。</p>";
   }
   h += formTips(it.lift) + "</section>";
   return h;
@@ -1162,7 +1171,7 @@ function refreshEx(exEl) {
 }
 function safeCard() {
   return '<section class="start safe" id="safe"><h2>始める前に、3分だけ</h2>' +
-    "<p>痛みが出たときの決まりと、重さの決め方の注意をまとめました。はじめての人・久しぶりの人は、最初の2週間は軽めで大丈夫です。</p>" +
+    "<p>痛みが出たときの決まりと、重さの決め方の注意をまとめました。はじめての人・久しぶりの人は、最初の2週間を「慣らし」にできます。</p>" +
     '<a class="btn wide" href="library/safety.html">怪我をしないために</a></section>';
 }
 function startCard() {
@@ -1173,6 +1182,7 @@ function startCard() {
     BIG3.map(l => '<div class="mrow"><span class="ml">' + esc(P.lifts[l].name) + "</span>" + maxInput(l, S.maxIn[l] ? S.maxIn[l].kg : null, maxSrc(l) === "survey" ? "survey" : "") +
       (maxSrc(l) === "survey" ? '<span class="mnote tmp">暫定（質問から）</span>' : "") + "</div>").join("") + "</div>" +
     '<p class="note">MAXは測りません。今の自分で1回挙げられる重さを入れてください。わからない種目は空欄で大丈夫です（あとで、5回できた重さから出せます）。</p>' +
+    '<label class="introchk"><input type="checkbox" id="introChk"' + (svyNovice() ? " checked" : "") + '><span><b>最初の2週間を「慣らし」にする</b>1週目はいつもの8割、2週目は9割の重さになります。はじめての人・久しぶりの人に。</span></label>' +
     '<p class="status" data-mmsg role="status"></p><button class="btn wide primary" type="button" id="setStart">この日から始める</button></section>';
 }
 function cta() {
@@ -1202,9 +1212,9 @@ function renderWeeks() {
     '<table class="wk"><thead><tr><th>日</th><th>BIG3（5回×3セット）</th></tr></thead><tbody>' +
     P.days.map(d => "<tr><td class=\"num\">" + d.n + "日目<br><span class=\"muted\" style=\"font-size:12px\">" + esc(d.name) + "</span></td><td>" +
       (d.items.length ? d.items.filter(([, x]) => x !== "acc").map(([l, x]) => esc(P.lifts[l].name) + ' <span class="chip ' + (x === 85 ? "hi" : x === 70 ? "mid" : "lo") + '">' + x + "%</span>" +
-        (mk[l] != null ? '<b class="wkg num">' + kgText(kgAt(mk[l], x)) + "kg</b>" : "")).join("<br>") + '<br><span class="muted" style="font-size:12.5px">補助：' +
+        (mk[l] != null ? '<b class="wkg num">' + kgText(kgAt(mk[l], Math.round(x * introF(cw)))) + "kg</b>" : "")).join("<br>") + '<br><span class="muted" style="font-size:12.5px">補助：' +
         esc(d.items.filter(([, x]) => x === "acc").map(([l]) => P.lifts[l].name).join("、")) + "</span>" : "休み") + "</td></tr>").join("") + "</tbody></table>" +
-    (known.some(l => isPre(l)) ? '<p class="note">卒業前の種目は、卒業してからこの重さで進めます。</p>' : "") + "</section>";
+    (known.length && introF(cw) < 1 ? '<p class="note">' + cw + "週目は慣らしなので、いつもの" + Math.round(introF(cw) * 10) + "割の重さです。</p>" : "") + "</section>";
   h += '<section class="sec"><h2>週ごとのMAX</h2><ol class="weeks">';
   for (let w = 1; w <= 16; w++) {
     const done = [1, 2, 3, 4, 5, 6].filter(n => dayDone(w, n)).length;
@@ -1227,7 +1237,7 @@ function renderRules() {
   h += '<section class="sec"><h2>3つの決まり</h2><ol class="rules">' +
     "<li><b>最大重量（MAX）は測らない</b>ケガを防ぐためです。MAXは、今の自分で1回挙げられる重さを入れます。わからなければ、5回の記録から推定MAXを出します。重さは、MAXの85・70・60%で自動で決まります。</li>" +
     "<li><b>BIG3は5回×3セット。どのセットもRPE9まで</b>超えそうなら、次のセットで重さを下げます。</li>" +
-    "<li><b>フォームが崩れない重さで</b>崩れたら、5回に届かなくてもそのセットは終わりです。はじめての人は、最初の2週間は軽めで大丈夫です。不安な種目は、動画をLINEで送ってください。</li></ol>" +
+    "<li><b>フォームが崩れない重さで</b>崩れたら、5回に届かなくてもそのセットは終わりです。はじめての人は、最初の2週間は軽めで大丈夫です（開始のときに「慣らし」を選ぶと、自動で軽くなります）。不安な種目は、動画をLINEで送ってください。</li></ol>" +
     '<p class="lead" style="margin-top:10px"><a href="library/safety.html">怪我をしないために</a>（3分で読めます）</p></section>';
   h += '<section class="sec"><h2>重さの決め方（MAXから）</h2><ul class="rules">' + P.maxRules.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" +
     '<p class="lead" style="margin-top:10px">MAXがわからないとき：推定MAX＝5回できた重さ×係数</p><table><thead><tr><th>そのときのRPE</th><th>係数</th></tr></thead><tbody>' +
@@ -1616,7 +1626,7 @@ function svyResult() {
   }).join("");
   const acc = ["pullup", "lateral", "curl", "calf", "abs"].map(l => { const a = accSug(l); return "<tr><th>" + esc(P.lifts[l].name) + "</th><td>" + (a.kg != null ? "ダンベル <b>" + kgText(a.kg) + "</b>kg" : esc(a.short)) + "</td></tr>"; }).join("");
   const turn = svyNovice()
-    ? '<div class="svyturn"><p><b>筋トレが半年未満の人へ</b>最初の2週間は、この重さより軽くて大丈夫です。まずはフォームを覚えましょう。軽くした週は、MAXが上がらず、そのままになるだけです。</p><a class="btn wide" href="library/safety.html">怪我をしないために</a></div>' : "";
+    ? '<div class="svyturn"><p><b>筋トレが半年未満の人へ</b>最初の2週間は「慣らし」で、重さを自動で軽くします（1週目は8割、2週目は9割）。まずはフォームを覚えましょう。</p><a class="btn wide" href="library/safety.html">怪我をしないために</a></div>' : "";
   const anyPre = BIG3.some(pre);
   return '<p class="who">' + esc(who) + "</p>" + turn +
     '<table class="svyres"><tbody><tr class="grp"><th colspan="2">BIG3</th></tr>' + big + '<tr class="grp"><th colspan="2">補助の5種目</th></tr>' + acc + "</tbody></table>" +
@@ -1721,7 +1731,7 @@ const TUT_START = {
   post: [
     ["#safe", "始める前に、3分だけ", "痛みが出たときの決まりと、重さの決め方の注意です。はじめての人は、ここから読んでください。"],
     ["#svyh", "6つの質問で、重さの目安を出す", "体重や筋トレの経験から、8種目の重さの目安を出します。答えると、MAXの欄に暫定の数字が入ります。"],
-    ["section.start:not(.svy):not(.safe)", "開始日を決めて、始める", "開始日とMAX（わからなければ空欄で大丈夫）を入れて「この日から始める」を押すと、今日のメニューが出ます。"],
+    ["section.start:not(.svy):not(.safe)", "開始日を決めて、始める", "開始日とMAX（わからなければ空欄で大丈夫）を入れて「この日から始める」を押します。はじめての人は「慣らし」にチェックを入れてください。"],
     ["#tutBtn", "使い方は、いつでもここから", "下のボタンで、16週の予定・ルール・フォーム・記録も見られます。この説明は、いちばん上の「使い方」から、もう一度見られます。"]
   ],
   pre: [
@@ -2072,6 +2082,7 @@ app.addEventListener("click", e => {
     }
     S.start = v;
     if (card) card.querySelectorAll("[data-mkg]").forEach(inp => { const kg = numIn(inp.value); if (kg) setMax(inp.dataset.mkg, round05(kg), inp.dataset.src || "in"); });
+    if (card) { const ic = card.querySelector("#introChk"); S.intro = !!(ic && ic.checked); }
     if (card) BIG3.forEach(l => { const m = S.maxIn[l]; S.grad[l] = S.start; S.gpos[l] = { w: 1, d: 1 }; S.mx[l] = m ? [{ w: 1, d: 1, kg: m.kg, src: m.src || "in" }] : []; });   /* 1週目1日目から、入れたMAXで */
     save(); V.tab = "today"; goToday(); render(); window.scrollTo(0, 0);
     if (!UI["tut_" + MODE]) setTimeout(() => tutStart(), 450);
