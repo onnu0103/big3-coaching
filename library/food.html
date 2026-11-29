@@ -399,9 +399,49 @@
   .person .was .day { opacity: .82; }
   .person .was { margin: 0; }
   .person .cmp.swap { background: #E3F3E8; border-radius: 10px; padding: 8px 10px; color: #1C5B33; }
+
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--night); color: #fff; border-bottom: 1px solid rgba(247,227,163,.22); }
+  .tb-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: calc(8px + env(safe-area-inset-top)) 16px 8px; }
+  .tb-title { flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 900; line-height: 1.3; color: var(--gold-hi); }
+  .tb-title small { display: block; font-size: 11px; font-weight: 400; color: #C9D3EA; }
+  .help-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(247,227,163,.08); color: var(--gold-hi); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .help-btn::before { content: "?"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--night); font-size: 13px; font-weight: 900; line-height: 1; }
+  .help-btn:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+  .sec[id] { scroll-margin-top: 64px; }
+  .topbar + .hero { padding-top: 22px; }
+  .jump-out { margin-top: 18px; }
+  /* 見出しで開閉 */
+  section.fold > h2 { display: block; }
+  section.fold > h2::before { content: none; }
+  .fold-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; cursor: pointer; }
+  .fold-btn::before { content: ""; flex: none; width: 6px; height: 22px; border-radius: 3px; background: var(--gold); }
+  .fold-btn .ft { flex: 1; min-width: 0; }
+  .fold-btn::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px; border-right: 2.5px solid var(--gold-ink); border-bottom: 2.5px solid var(--gold-ink); transform: translateY(2px) rotate(-135deg); transition: transform .15s; }
+  section.fold.closed .fold-btn::after { transform: translateY(-3px) rotate(45deg); }
+  .fold-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+  section.fold.closed > .fold-body { display: none; }
+  section.fold.closed { padding-bottom: 6px; }
+  /* チュートリアル */
+  .tut { position: fixed; inset: 0; z-index: 60; }
+  .tut-hole { position: fixed; border-radius: 14px; box-shadow: 0 0 0 200vmax rgba(8,16,40,.74); outline: 2.5px solid var(--gold); pointer-events: none; transition: all .2s ease; }
+  .tut-box { position: fixed; left: 12px; right: 12px; max-width: 440px; margin: 0 auto; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 14px 16px 12px; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+  .tut-box .tut-n { margin: 0; font-family: var(--num); font-size: 15px; font-weight: 700; color: var(--gold-ink); letter-spacing: .04em; }
+  .tut-box h2 { margin: 2px 0 0; font-size: 17px; font-weight: 900; line-height: 1.45; }
+  .tut-box p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.7; }
+  .tut-btns { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .tut-btns .sp { flex: 1; }
+  .tut-btns button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--hair); background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; }
+  .tut-btns .primary { background: var(--night); border-color: var(--night); color: #fff; }
+  .tut-btns [hidden] { display: none; }
+  .tut-skip { border: 0 !important; background: transparent !important; color: var(--muted) !important; font-size: 13.5px !important; text-decoration: underline; padding: 0 4px !important; }
+  body.tut-on { overflow: hidden; }
+  html.tut-run { scroll-behavior: auto; }
+  @media (prefers-reduced-motion: reduce) { .tut-hole, .fold-btn::after { transition: none; } }
 </style>
 </head>
 <body>
+<div class="topbar"><div class="tb-in"><p class="tb-title">筋トレ飯<small>カロリー計算・成分表つき</small></p>
+<button class="help-btn" id="guideBtn" type="button" aria-label="使い方を見る">使い方</button></div></div>
 <header class="hero">
   <div class="wrap">
     <span class="badge">LINE友だち限定　追加特典</span>
@@ -555,5 +595,115 @@
     </footer>
   </div>
 </main>
+<script>
+/* 見出しで開閉・使い方（チュートリアル）。開け閉めと「使い方を見た」はこのスマホに保存 */
+(function () {
+  var KEY = "big3-food-ui", OPEN = { why: 1, calc: 1 };
+  var UI = {}; try { UI = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(UI)); } catch (e) {} }
+  UI.fold = UI.fold || {};
+  var secs = [].slice.call(document.querySelectorAll("main section.sec[id]"));
+  function setFold(sec, open, keep) {
+    sec.classList.toggle("closed", !open);
+    var b = sec.querySelector(".fold-btn"); if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+    if (keep) { UI.fold[sec.id] = open ? 1 : 0; save(); }
+  }
+  secs.forEach(function (sec) {
+    var h = sec.firstElementChild; if (!h || h.tagName !== "H2") return;
+    var body = document.createElement("div"); body.className = "fold-body"; body.id = sec.id + "-body";
+    var keep = [];
+    while (h.nextSibling) { var n = h.nextSibling; if (n.nodeType === 1 && n.classList.contains("jump")) { keep.push(n); sec.removeChild(n); } else body.appendChild(n); }
+    sec.appendChild(body);
+    keep.reverse().forEach(function (n) { n.classList.add("jump-out"); sec.parentNode.insertBefore(n, sec.nextSibling); });
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "fold-btn"; btn.setAttribute("aria-controls", body.id);
+    var t = document.createElement("span"); t.className = "ft"; while (h.firstChild) t.appendChild(h.firstChild);
+    btn.appendChild(t); h.appendChild(btn); sec.classList.add("fold");
+    var st = UI.fold[sec.id];
+    setFold(sec, st === undefined ? !!OPEN[sec.id] : st === 1, false);
+    btn.addEventListener("click", function () { setFold(sec, sec.classList.contains("closed"), true); });
+  });
+  function openFor(el) {
+    var sec = el && el.closest && el.closest("section.fold.closed");
+    if (sec) setFold(sec, true, true);
+  }
+  /* ページ内リンク（目次など）で飛ぶ先が閉じていたら、開いてから飛ぶ */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); var el = id && document.getElementById(id);
+    if (el) openFor(el);
+  }, true);
+  if (location.hash) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { openFor(el); setTimeout(function () { var r = document.documentElement; r.classList.add("tut-run"); el.scrollIntoView(); r.classList.remove("tut-run"); }, 0); } }
+
+  /* ---- 使い方 ---- */
+  var STEPS = [
+    [".jump", "知りたいところへ、すぐ飛べます", "計算ツール、3つの悩み、スイーツと飲み物、5人の例、外食・コンビニの成分表、よくある疑問へ飛べます。"],
+    ["#calc-h", "まず、自分の目安を出します", "この計算ツールで、1日に食べる量（カロリー・たんぱく質）の目安がわかります。"],
+    ["#calc-form fieldset", "悩みを選ぶ", "「筋肉がつかない」「太れない」「痩せない」から選びます。"],
+    ["#calc-form .row3", "年齢・身長・体重を入れる", "性別と、ふだんの動きも選ぶと、すぐ下に目安が出ます。"],
+    ["#calc-form .out", "あなたの1日の目安", "カロリーと、たんぱく質・脂質・炭水化物の量です。2週間ごとに体重を見て、量を調整します。"],
+    ["#muscle-h", "見出しを押すと、開いたり閉じたりできます", "悩みごとの説明、スイーツ・飲み物の成分表、5人の例、外食・コンビニの表は、見出しを押すと開きます。もう一度押すと閉じます。"],
+    ["#guideBtn", "使い方は、いつでもここから", "この説明は、いちばん上の「使い方」から、もう一度見られます。"]
+  ];
+  var tutEl = null, tutI = -1, steps = [], last = null;
+  function tutOpen(el) { var b = el && el.closest && el.closest(".fold-body"); if (b && b.parentNode.classList.contains("closed")) setFold(b.parentNode, true, false); }
+  function tutStart() {
+    steps = STEPS.filter(function (s) { var el = document.querySelector(s[0]); if (el) tutOpen(el); return el && el.getClientRects().length; });
+    if (!steps.length) return;
+    tutEnd(false); last = document.activeElement;
+    tutEl = document.createElement("div"); tutEl.className = "tut";
+    tutEl.innerHTML = '<div class="tut-hole" aria-hidden="true"></div><div class="tut-box" role="dialog" aria-modal="true" aria-labelledby="tutT" aria-describedby="tutD">' +
+      '<p class="tut-n" id="tutN"></p><h2 id="tutT"></h2><p id="tutD"></p><div class="tut-btns"><button type="button" class="tut-skip" id="tutSkip">スキップ</button><span class="sp"></span>' +
+      '<button type="button" id="tutBack">戻る</button><button type="button" class="primary" id="tutNext">次へ</button></div></div>';
+    document.body.appendChild(tutEl); document.body.classList.add("tut-on"); document.documentElement.classList.add("tut-run");
+    tutEl.addEventListener("click", function (e) {
+      if (e.target.closest("#tutNext")) { if (tutI < steps.length - 1) go(tutI + 1); else tutEnd(true); }
+      else if (e.target.closest("#tutBack")) { if (tutI > 0) go(tutI - 1); }
+      else if (e.target.closest("#tutSkip")) tutEnd(true);
+    });
+    go(0);
+  }
+  function go(i) {
+    tutI = i; var s = steps[i], el = document.querySelector(s[0]);
+    if (!el) { tutEnd(true); return; }
+    tutOpen(el);
+    if (!el.closest(".topbar")) el.scrollIntoView({ block: "center" });
+    tutEl.querySelector("#tutN").textContent = (i + 1) + " / " + steps.length;
+    tutEl.querySelector("#tutT").textContent = s[1];
+    tutEl.querySelector("#tutD").textContent = s[2];
+    tutEl.querySelector("#tutBack").hidden = i === 0;
+    tutEl.querySelector("#tutSkip").hidden = i === steps.length - 1;
+    tutEl.querySelector("#tutNext").textContent = i === steps.length - 1 ? "はじめる" : "次へ";
+    requestAnimationFrame(function () { place(); tutEl.querySelector("#tutNext").focus({ preventScroll: true }); });
+  }
+  function place() {
+    if (!tutEl || tutI < 0) return;
+    var el = document.querySelector(steps[tutI][0]); if (!el) return;
+    var r = el.getBoundingClientRect(), vh = window.innerHeight, vw = document.documentElement.clientWidth, pad = 6;
+    var top = Math.max(4, r.top - pad), bottom = Math.min(vh - 4, r.bottom + pad);
+    var hole = tutEl.querySelector(".tut-hole"), box = tutEl.querySelector(".tut-box");
+    hole.style.left = Math.max(4, r.left - pad) + "px"; hole.style.top = top + "px";
+    hole.style.width = Math.min(vw - 8, r.width + pad * 2) + "px"; hole.style.height = Math.max(0, bottom - top) + "px";
+    var bh = box.offsetHeight;
+    if (vh - bottom >= bh + 14) { box.style.top = (bottom + 10) + "px"; box.style.bottom = "auto"; }
+    else if (top >= bh + 14) { box.style.top = (top - bh - 10) + "px"; box.style.bottom = "auto"; }
+    else { box.style.top = "auto"; box.style.bottom = "12px"; }
+  }
+  function tutEnd(done) {
+    if (tutEl) { tutEl.remove(); tutEl = null; }
+    document.body.classList.remove("tut-on"); document.documentElement.classList.remove("tut-run"); tutI = -1;
+    if (done) { UI.tut = 1; save(); if (last && last.focus) try { last.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  window.addEventListener("resize", place);
+  window.addEventListener("scroll", place, { passive: true });
+  document.addEventListener("keydown", function (e) {
+    if (!tutEl) return;
+    if (e.key === "Escape") tutEnd(true);
+    else if (e.key === "ArrowRight") { if (tutI < steps.length - 1) go(tutI + 1); }
+    else if (e.key === "ArrowLeft") { if (tutI > 0) go(tutI - 1); }
+  });
+  document.getElementById("guideBtn").addEventListener("click", tutStart);
+  if (!UI.tut && !location.hash) setTimeout(function () { if (!tutEl) tutStart(); }, 700);
+})();
+</script>
 </body>
 </html>

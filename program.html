@@ -502,6 +502,19 @@
   .tut-btns .btn[hidden], .tut-skip[hidden] { display: none; }
   .tut-skip { border: 0; background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 700; min-height: 44px; padding: 0 4px; text-decoration: underline; }
   body.tut-on { overflow: hidden; }
+  .top .help-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--gold); color: var(--gold-hi); background: rgba(247,227,163,.08); }
+  .top .help-btn::before { content: "?"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--night); font-size: 13px; font-weight: 900; line-height: 1; }
+  /* 見出しで開閉 */
+  section.fold > h2 { display: block; }
+  .fold-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; min-height: 44px; cursor: pointer; }
+  .fold-btn::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 6px 0 auto; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(2px) rotate(-135deg); transition: transform .15s; opacity: .7; }
+  .ex .fold-btn::after, .plan .fold-btn::after { margin-left: 4px; }
+  section.fold.closed .fold-btn::after { transform: translateY(-3px) rotate(45deg); }
+  .fold-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+  section.fold.closed > .fold-body { display: none; }
+  section.fold.closed > h2 { margin-bottom: 0; }
+  .sec > .fold-body > .lead { font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { .fold-btn::after { transition: none; } }
   @media (prefers-reduced-motion: reduce) { .tut-hole { transition: none; } }
 </style>
 </head>
@@ -509,7 +522,7 @@
 <header class="top">
   <div class="top-in">
     <p class="title" id="topTitle">4ヶ月プログラム<small>挑戦できる自分をつくる16週間</small></p>
-    <button class="help-btn" id="tutBtn" type="button" hidden>使い方</button>
+    <button class="help-btn" id="tutBtn" type="button" aria-label="使い方を見る">使い方</button>
     <button class="today-btn" id="todayBtn" type="button" hidden>今日へ</button>
   </div>
 </header>
@@ -1510,6 +1523,7 @@ const TUT = {
     ["#strip", "今日の日が開きます", "開始日から数えて、今日の日が選ばれています。1〜6や「‹ ›」で、ほかの日も見られます。"],
     ["#check", "まず、体調チェック", "トレーニングの前に、睡眠・疲れ・痛みを入れます。疲れが4以上か、睡眠が5時間未満の日は、自動で軽いメニューになります。"],
     ["#plan", "今日やることの一覧", "重さは、MAXから自動で出ます。押すと、その種目へ飛びます。"],
+    ["#planh", "見出しを押すと、閉じたり開いたりできます", "どの画面も、見出しを押すと中身を閉じたり開いたりできます。いま使わないところは閉じておけます。"],
     [".ex .plates", "プレートとウォームアップ", "バーの片側に付けるプレートと、本番の前のウォームアップの重さです。"],
     [".ex .set", "1セット終わったら、丸をタップ", "重さや回数が違ったら、数字を直してから。RPE（あと何回できたか）も選びます。タップすると、休憩タイマーが動きます。"],
     [".memo", "最後に、日報", "気になったことを書いて「今日の日報をLINEで送る」。記録はこのスマホに保存されます。"],
@@ -1521,6 +1535,7 @@ const TUT = {
     ["#strip", "今日の日が開きます", "開始日から数えて、今日の日が選ばれています。1〜6や「‹ ›」で、ほかの日も見られます。"],
     ["#check", "まず、体調チェック", "トレーニングの前に、睡眠・疲れ・痛みを入れます。痛みやしびれがある日は、筋トレを中止して医療機関に相談してください。"],
     ["#plan", "今日やることの一覧", "卒業前は、どの種目もフォームが崩れない重さで、RPE7まで。5回×3セットです。"],
+    ["#planh", "見出しを押すと、閉じたり開いたりできます", "どの画面も、見出しを押すと中身を閉じたり開いたりできます。いま使わないところは閉じておけます。"],
     [".ex .grad", "動画を送って、卒業を確かめます", "BIG3をやった日は、動画をLINEで送ってください。理学療法士から卒業の返信が来たら、「卒業の返信が来たら押す」を2回押します。"],
     [".ex .set", "1セット終わったら、丸をタップ", "重さと回数を入れて、丸をタップ。RPE（あと何回できたか）も選びます。タップすると、休憩タイマーが動きます。"],
     [".memo", "最後に、日報", "気になったことを書いて「今日の日報をLINEで送る」。記録はこのスマホに保存されます。"],
@@ -1528,10 +1543,28 @@ const TUT = {
     ["#tutBtn", "いつでも見返せます", "この説明は、上の「使い方」から、もう一度見られます。"]
   ]
 };
+const TUT_START = {
+  post: [
+    [".start.choose", "はじめての人は、こちらから", "ジムが初めての人・久しぶりの人は「初心者のターン」から始めます。フォームが崩れない重さで、RPE7まで進めます。"],
+    ["section.start:not(.choose)", "もうできる人は、開始日とMAXを入れる", "BIG3のフォームが身についている人向けです。開始日とMAX（わからなければ空欄で大丈夫）を入れて、「この日から始める」を押すと、今日のメニューが出ます。"],
+    [".tabs", "ほかの画面", "下のボタンで、16週の予定・ルール・フォーム・記録を見られます。どの画面も、見出しを押すと閉じたり開いたりできます。"],
+    ["#tutBtn", "使い方は、いつでもここから", "この説明は、いちばん上の「使い方」から、もう一度見られます。始めたあとは、今日のメニューの使い方も出ます。"]
+  ],
+  pre: [
+    ["section.start", "最初に、開始日とMAXを決めます", "開始日から数えて、今日のメニューを出します。MAXは、わからなければ空欄のままで大丈夫です。入れたら「この日から始める」を押します。"],
+    ["#plan", "始めると、今日のメニューが出ます", "その日にやる種目と重さの一覧です。押すと、その種目へ飛びます。"],
+    [".tabs", "ほかの画面", "下のボタンで、1週間の予定・ルール・フォーム・記録を見られます。どの画面も、見出しを押すと閉じたり開いたりできます。"],
+    ["#tutBtn", "使い方は、いつでもここから", "この説明は、いちばん上の「使い方」から、もう一度見られます。始めたあとは、今日のメニューの使い方も出ます。"]
+  ]
+};
+let tutKind = "day";
 let tutI = -1, tutSteps = [], tutEl = null, tutLast = null;
 function tutStart() {
   if (V.tab !== "today") { V.tab = "today"; render(); }
-  tutSteps = TUT[MODE].filter(([sel]) => { const el = document.querySelector(sel); return el && el.getClientRects().length; });
+  tutKind = S.start ? "day" : "start";
+  const list = S.start ? TUT[MODE] : TUT_START[MODE];
+  list.forEach(([sel]) => { const el = document.querySelector(sel); if (el) foldOpenFor(el); });
+  tutSteps = list.filter(([sel]) => { const el = document.querySelector(sel); return el && el.getClientRects().length; });
   if (!tutSteps.length) return;
   tutEnd(false);
   tutLast = document.activeElement;
@@ -1556,6 +1589,7 @@ function tutGo(i) {
   const [sel, t, d] = tutSteps[i];
   const el = document.querySelector(sel);
   if (!el) { tutEnd(true); return; }
+  foldOpenFor(el);
   if (!el.closest(".tabs, .top")) el.scrollIntoView({ block: "center" });
   tutEl.querySelector("#tutN").textContent = (i + 1) + " / " + tutSteps.length;
   tutEl.querySelector("#tutT").textContent = t;
@@ -1585,7 +1619,7 @@ function tutEnd(done) {
   if (tutEl) { tutEl.remove(); tutEl = null; }
   document.body.classList.remove("tut-on");
   tutI = -1;
-  if (done) { UI["tut_" + MODE] = 1; saveUI(); if (tutLast && tutLast.focus) try { tutLast.focus({ preventScroll: true }); } catch (e) {} }
+  if (done) { UI[(tutKind === "start" ? "tut0_" : "tut_") + MODE] = 1; saveUI(); if (tutLast && tutLast.focus) try { tutLast.focus({ preventScroll: true }); } catch (e) {} }
 }
 window.addEventListener("resize", () => tutPlace());
 window.addEventListener("scroll", () => tutPlace(), { passive: true });
@@ -1596,17 +1630,76 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft") { if (tutI > 0) tutGo(tutI - 1); }
 });
 
+/* ===== 見出しで開閉 ===== */
+const FOLD_SAVE = { weeks: 1, rules: 1, form: 1, log: 1 };
+const foldMem = {};
+let foldSeq = 0, foldBusy = false;
+function foldKey(sec) {
+  const h = sec.querySelector(":scope > h2");
+  return V.tab + ":" + (sec.id || (h ? h.textContent.replace(/\s+/g, "").replace(/\d+\/\d+.*$/, "").slice(0, 24) : ""));
+}
+function setFold(sec, open) {
+  sec.classList.toggle("closed", !open);
+  const b = sec.querySelector(":scope > h2 > .fold-btn");
+  if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+}
+function foldify() {
+  if (foldBusy) return;
+  foldBusy = true;
+  let n = 0;
+  app.querySelectorAll("section.sec, section.plan, section.memo, section.ex").forEach(sec => {
+    const h = sec.firstElementChild;
+    if (!h || h.tagName !== "H2") return;
+    const saved = !!FOLD_SAVE[V.tab];
+    const idx = saved && sec.classList.contains("sec") ? n++ : -1;
+    if (h.querySelector(":scope > .fold-btn")) return;
+    const body = document.createElement("div");
+    body.className = "fold-body"; body.id = "fold-" + (++foldSeq);
+    while (h.nextSibling) body.appendChild(h.nextSibling);
+    sec.appendChild(body);
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "fold-btn"; btn.setAttribute("aria-controls", body.id);
+    while (h.firstChild) btn.appendChild(h.firstChild);
+    h.appendChild(btn);
+    sec.classList.add("fold");
+    const key = foldKey(sec);
+    let open;
+    if (saved) { const st = (UI.fold || {})[key]; open = st === undefined ? idx === 0 : st === 1; }
+    else open = foldMem[key] !== 0;
+    setFold(sec, open);
+  });
+  foldBusy = false;
+}
+function foldOpenFor(el) {
+  const sec = el && el.closest && el.closest("section.fold.closed");
+  if (sec) { setFold(sec, true); foldMem[foldKey(sec)] = 1; }
+}
+new MutationObserver(() => { if (!foldBusy) foldify(); }).observe(app, { childList: true, subtree: true });
+app.addEventListener("click", e => {
+  const j = e.target.closest && e.target.closest("[data-jump]");
+  if (j) foldOpenFor(document.getElementById("ex-" + j.dataset.jump));
+  const b = e.target.closest && e.target.closest(".fold-btn");
+  if (!b) return;
+  const sec = b.closest("section.fold");
+  const open = sec.classList.contains("closed");
+  setFold(sec, open);
+  const key = foldKey(sec);
+  if (FOLD_SAVE[V.tab]) { UI.fold = UI.fold || {}; UI.fold[key] = open ? 1 : 0; saveUI(); }
+  else foldMem[key] = open ? 1 : 0;
+}, true);
+
 /* ---- 描画と操作 ---- */
 function render() {
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === V.tab ? "page" : "false"));
   const tp = posOf(todayIndex());
   document.getElementById("todayBtn").hidden = !(S.start && (V.tab !== "today" || V.w !== tp.w || V.d !== tp.d));
-  document.getElementById("tutBtn").hidden = !S.start;
+  document.getElementById("tutBtn").hidden = false;
   if (V.tab === "today") renderToday();
   else if (V.tab === "weeks") { if (MODE === "pre") renderWeeksPre(); else renderWeeks(); }
   else if (V.tab === "rules") renderRules();
   else if (V.tab === "form") renderForm();
   else renderLog();
+  foldify();
 }
 function setField(setEl, field, value) {
   const lg = dayLog(V.w, V.d, true);
@@ -1843,6 +1936,7 @@ else if (MODE === "post" && S.start && !BIG3.some(l => !isPre(l))) { location.re
 else {
   pageSetup(); render();
   if (S.start && !UI["tut_" + MODE]) setTimeout(() => { if (V.tab === "today" && !document.querySelector(".tut")) tutStart(); }, 700);
+  else if (!S.start && !UI["tut0_" + MODE]) setTimeout(() => { if (V.tab === "today" && !S.start && !document.querySelector(".tut")) tutStart(); }, 700);
 }
 /* 休憩タイマー：開き直しても続きから */
 try { const r = JSON.parse(sessionStorage.getItem(RT_KEY)); if (r && Date.now() - r.t0 < (r.max + r.add + 300) * 1000) { RT = r; showRest(); } } catch (e) {}
