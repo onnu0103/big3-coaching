@@ -547,8 +547,13 @@
   .start.safe { margin-bottom: 12px; }
   .start.safe h2::before { background: var(--p9); }
   .start.safe .btn { margin: 4px 0 0; }
+  .start.safe .newbie { display: block; margin: 12px 2px 0; font-size: 14px; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .askline { margin: 22px 0 0; padding: 16px 14px 6px; border-radius: 14px; background: #fff; border: 1.5px solid var(--hair); text-align: center; }
+  .askline p { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .askline .gl-line { margin: 0 0 10px; }
+  .newbie .nw { white-space: nowrap; }
   .fine .safelink { color: inherit; font-weight: 700; margin-left: .3em; }
-  .introchk { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 6px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 13.5px; line-height: 1.6; color: var(--muted); cursor: pointer; }
+  .introchk { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 6px; padding: 11px 12px; border: 1.5px solid var(--hair); border-radius: 12px; font-size: 13.5px; line-height: 1.6; color: var(--muted); cursor: pointer; }
   .introchk input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--night); }
   .introchk b { display: block; font-size: 15px; color: var(--ink); }
   .introchk:has(input:checked) { border-color: var(--gold); background: var(--gold-tint); }
@@ -1172,7 +1177,8 @@ function refreshEx(exEl) {
 function safeCard() {
   return '<section class="start safe" id="safe"><h2>始める前に、3分だけ</h2>' +
     "<p>痛みが出たときの決まりと、重さの決め方の注意をまとめました。はじめての人・久しぶりの人は、最初の2週間を「慣らし」にできます。</p>" +
-    '<a class="btn wide" href="library/safety.html">怪我をしないために</a></section>';
+    '<a class="btn wide" href="library/safety.html">怪我をしないために</a>' +
+    '<a class="newbie" href="library/squat-start.html">初心者・まだジムに行ったことがない人は、<span class="nw">こちら</span></a></section>';
 }
 function startCard() {
   return '<section class="start"><h2>開始日とMAXを入れる</h2>' +
@@ -1191,7 +1197,8 @@ function cta() {
     '<a class="btn-line" href="' + esc(CONFIG.lineChatUrl + "?" + encodeURIComponent("面談希望")) + '">LINEで「面談希望」と送る</a></aside>';
 }
 function fine() {
-  return '<div class="fine"><p>このプログラムは健康な方のための運動プログラムで、医療行為や治療ではありません。痛みや持病がある方は、先に医師に相談してください。<a class="safelink" href="library/safety.html">怪我をしないために</a></p>' +
+  return '<div class="askline"><p>わからないことは、LINEで質問できます。</p><p class="gl-line"><a class="btn-line" href="' + esc(CONFIG.lineChatUrl) + '">LINEで質問する</a></p></div>' +
+    '<div class="fine"><p>このプログラムは健康な方のための運動プログラムで、医療行為や治療ではありません。痛みや持病がある方は、先に医師に相談してください。<a class="safelink" href="library/safety.html">怪我をしないために</a></p>' +
     "<p>成果には個人差があり、結果を保証するものではありません。最大重量（MAX）は測りません。MAXは、今の自分で挙げられる重さか、5回の記録から出す推定です。どのセットもRPE9までにしてください。</p>" +
     "<p>記録はこのスマホのブラウザだけに保存されます。スマホやブラウザを変えるときは「記録」のバックアップを使ってください。</p>" +
     (CONFIG.termsUrl || CONFIG.privacyUrl ? '<p class="legal">' + [CONFIG.termsUrl ? '<a href="' + esc(CONFIG.termsUrl) + '">利用規約</a>' : "", CONFIG.privacyUrl ? '<a href="' + esc(CONFIG.privacyUrl) + '">プライバシーポリシー</a>' : ""].filter(Boolean).join("") + "</p>" : "") +
