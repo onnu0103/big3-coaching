@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>論理で解説 筋トレは 遠回りじゃない｜いどむの資料</title>
-<meta name="description" content="「人生を変えたいのに、筋トレ？ 意味ある？ 遠回りじゃない？」と思った人へ。筋トレの基本「漸進的過負荷」を使って、遠回りではない理由を順番に説明します。">
+<meta name="description" content="「人生を変えたいのに、筋トレ？ 意味ある？ 遠回りじゃない？」と思った人へ。心理学の「自己効力感」を使って、遠回りではない理由を順番に説明します。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D1B3E">
 <link rel="icon" href="data:,">
@@ -298,6 +298,44 @@
   .tbl td:last-child { white-space: nowrap; }
   /* ラックの動画 */
   .clip figcaption b { color: var(--ink); }
+
+  .nw { white-space: nowrap; }
+  /* 4つの材料 */
+  .src4 { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+  .src4 li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; background: var(--floor); border-radius: 14px; padding: 12px 14px 12px 12px; border: 2px solid transparent; }
+  .src4 li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: #CDD3DE; color: var(--ink); font-family: var(--num); font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .src4 b { display: block; font-size: 16px; line-height: 1.55; }
+  .src4 .d { display: block; margin-top: 1px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .src4 li.top { background: var(--gold-tint); border-color: var(--gold); }
+  .src4 li.top::before { background: var(--gold); color: #2A1E00; }
+  .src4 em { font-style: normal; font-size: 12px; font-weight: 900; color: #2A1E00; background: var(--gold); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+
+  /* 見る／やる */
+  .pair.two { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+  .pair > div { border-radius: 16px; padding: 12px 14px; }
+  .pair h3 { margin: 0; font-size: 15.5px; font-weight: 900; line-height: 1.5; }
+  .pair .see { background: var(--floor); }
+  .pair .see h3 { color: var(--muted); }
+  .pair .ok h3 { color: var(--p6-ink); }
+  .pair.two li { font-size: 14.5px; line-height: 1.55; }
+  .pair.two li span { font-size: 13px; }
+  .pair .see li::before { background: #B9C1CF; }
+  .pair .res { display: block; margin-top: 6px; padding-top: 8px; border-top: 1px dashed #B9C1CF; font-weight: 900; font-size: 15px; line-height: 1.55; }
+  .pair .ok .res { border-top-color: #9BCFB0; color: var(--p6-ink); }
+
+  /* 96回の図 */
+  .g96 { margin: 4px 6px 8px; font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .g96 .num { font-size: 22px; font-weight: 700; }
+  .g96 b { color: var(--gold-ink); font-weight: 900; }
+  .g96 b .num { font-size: 30px; }
+
+  /* 研究 */
+  .study { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .study li { border-radius: 14px; background: var(--floor); padding: 12px 14px; }
+  .study .who { display: block; font-size: 13px; font-weight: 700; color: var(--gold-ink); line-height: 1.5; }
+  .study .what { display: block; font-size: 16px; font-weight: 900; line-height: 1.55; margin-top: 2px; }
+  .study .then { display: block; font-size: 14.5px; line-height: 1.65; margin-top: 4px; }
+  .study .then::before { content: "→ "; color: var(--p6); font-weight: 900; }
 </style>
 </head>
 <body>
@@ -306,30 +344,93 @@
     <span class="badge">LINE友だち限定　論理で解説</span>
     <h1>筋トレは<br>遠回りじゃない</h1>
     <p class="sub">自分を変える、最初の段階です。</p>
-    <p class="how">「人生を変えたいのに、筋トレ？ 意味ある？ 遠回りじゃない？」と思った人へ。筋トレの基本「漸進的過負荷」を使って、遠回りではない理由を順番に説明します。</p>
+    <p class="how">「人生を変えたいのに、筋トレ？ 意味ある？ 遠回りじゃない？」と思った人へ。心理学の「自己効力感」を使って、遠回りではない理由を順番に説明します。</p>
     <figure class="hfig"><img src="img/sq_top.webp" alt="" width="360" height="360"></figure>
   </div>
 </header>
 <main>
   <div class="wrap">
-    <section class="sec" aria-labelledby="s1"><h2 id="s1">結論から</h2><p>筋トレは、遠回りではありません。次の3つの前提から、そう言えます。</p><ol class="premises"><li><span class="pn">前提①</span><div><b>人は「今より少しだけ重い負荷」に慣れることで、変わっていく</b><span class="d">筋トレの基本「漸進的過負荷」の考え方</span></div></li><li><span class="pn">前提②</span><div><b>その負荷は、小さく始めて少しずつ上げるほど、続けやすい</b><span class="d">いきなり重くすると、慣れる前につぶれる</span></div></li><li><span class="pn">前提③</span><div><b>筋トレは、負荷を数字で決めて、少しずつ上げられる</b><span class="d">kgと回数で、今日の負荷が見える</span></div></li></ol><div class="thus" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M15 3v20M6 15l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="concl"><span class="pn">結論</span><b>だから筋トレは、自分を変えるための最初の段階。遠回りではない。</b></div></section><section class="sec" aria-labelledby="s2"><h2 id="s2">前提①　漸進的過負荷とは</h2><p>筋トレの基本の考え方です。今の自分より少しだけ重い負荷をかけて、体が慣れたら、また少しだけ上げる。このくり返しで、体は少しずつ強くなっていきます。</p><p>アメリカスポーツ医学会も、体が適応し続けるには、負荷を少しずつ上げていく筋トレが必要だとしています。</p><p>そして私は、人が変わるときも同じ形をしていると考えています。仕事でも、勉強でも、生活の習慣でも、「少しだけ重い負荷に慣れる」のくり返しです。</p></section><section class="sec" aria-labelledby="s3"><h2 id="s3">前提②　いきなり重いと、つぶれる</h2><figure class="chart"><svg viewBox="0 0 360 232" role="img" aria-labelledby="ct cd">
-<title id="ct">漸進的過負荷のイメージ</title>
-<desc id="cd">16週間の負荷の変化。少しずつ上げると、負荷は階段のように上がり続ける。いきなり重くすると、最初の2週ほどでつぶれて、やめてしまう。</desc>
-<g fill="#5B6478" font-size="11.5">
-<line x1="36" y1="24" x2="36" y2="200" stroke="#DCE1EA" stroke-width="1.5"/>
-<line x1="36" y1="200" x2="350" y2="200" stroke="#B9C1CF" stroke-width="1.5"/>
-<text x="36" y="16">負荷</text>
-<text x="36.0" y="216" text-anchor="middle">0</text><text x="114.0" y="216" text-anchor="middle">4</text><text x="192.0" y="216" text-anchor="middle">8</text><text x="270.0" y="216" text-anchor="middle">12</text><text x="348.0" y="216" text-anchor="end">16週</text>
-</g>
-<path d="M36.0,176 H75.0 V160 H114.0 V144 H153.0 V128 H192.0 V112 H231.0 V96 H270.0 V80 H309.0 V64 H348.0" fill="none" stroke="#C8922B" stroke-width="4" stroke-linejoin="round"/>
-<path d="M36,200 V40 H84 L95,196" fill="none" stroke="#D7312B" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M95,196 H348" fill="none" stroke="#D7312B" stroke-width="2.5" stroke-dasharray="5 6" opacity=".7"/>
-<g font-size="12.5" font-weight="700">
-<text x="42" y="31" fill="#B3261E">いきなり重く</text>
-<text x="104" y="189" fill="#B3261E">つぶれて、やめる</text>
-<text x="348" y="50" fill="#7A5A0E" text-anchor="end">少しずつ上げると、伸び続ける</text>
-</g>
-</svg><figcaption>イメージ図です。少しだけ重くする → 慣れる → また少し、のくり返し。いきなり重くすると、慣れる前につぶれてしまいます。</figcaption></figure><p>何度も続かなかったのは、意志が弱いからではなく、最初の負荷が大きすぎたからかもしれません。最初は、確実にこなせる小さな負荷から。慣れたら、少しだけ上げる。これが、続けるためのやり方です。</p></section><section class="sec" aria-labelledby="s4"><h2 id="s4">前提③　筋トレは、数字で上げられる</h2><ul class="dots"><li><b>負荷が、数字で見える</b><span>重さ（kg）と回数で、今日の負荷がはっきりわかります。</span></li><li><b>少しずつ上げられる</b><span>2.5kg、5kg刻みで、ほんの少しだけ重くできます。</span></li><li><b>結果が、その場でわかる</b><span>挙がったか、挙がらなかったか。ごまかしがききません。</span></li><li><b>早い時期から、伸びを感じやすい</b><span>始めて数週間は、神経が体の使い方を覚えて、重量が伸びやすい時期です。</span></li><li><b>決めた日に行くこと自体が、約束の練習</b><span>週6日、行くと決めた日にジムへ行く。それが、自分との約束を守る練習になります。</span></li></ul><p>負荷を目で見て、少しずつ上げて、結果をすぐに確かめられる。だから筋トレは、漸進的過負荷のいちばん最初の段階に向いています。</p></section><section class="sec" aria-labelledby="s5"><h2 id="s5">「できた」が、自信になる</h2><p>心理学者のバンデューラは、自分の力でやり遂げた経験が、「自分はできる」という感覚（自己効力感）を特に強く育てると考えました。</p><p>筋トレなら、その「やり遂げた」を、数字つきで毎週積み重ねられます。そうして身につけた「少しずつ上げる」は、仕事や、やりたかったことにも使えると、私は考えています。</p><ol class="stages"><li class=now><span class="st">段階1</span><b>筋トレ<em>いまここ</em></b><span class="d">決めた日にジムへ行き、BIG3を少しずつ重くする</span></li><li><span class="st">段階2</span><b>16週間・96回の約束</b><span class="d">「少しずつ上げる」を、自分のものにする</span></li><li><span class="st">段階3</span><b>やりたかったこと・仕事</b><span class="d">同じやり方で、次の負荷をかけていく</span></li></ol></section><section class="sec" aria-labelledby="s6"><h2 id="s6">よくある疑問</h2><dl class="qa"><div><dt>Q. 筋トレじゃなくても、いいのでは？</dt><dd>A. ほかの方法でもかまいません。ただ、負荷を数字で見て、少しずつ上げられる点で、筋トレは最初の段階にいちばん向いていると、私は考えています。</dd></div><div><dt>Q. キツいのは苦手です。</dt><dd>A. 毎回、限界まで追い込む必要はありません。「あと1回できる」ところで止めます（RPE9）。疲れや睡眠に合わせて、量も調整します。</dd></div></dl></section><section class="sec" aria-labelledby="s7"><h2 id="s7">参考にした研究</h2><ol class="refs"><li><a href="https://pubmed.ncbi.nlm.nih.gov/19204579/" rel="noopener">アメリカスポーツ医学会（ACSM）の声明：健康な成人の筋トレの進め方</a><span>Med Sci Sports Exerc. 2009;41(3):687-708</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/453338/" rel="noopener">Moritani &amp; deVries：筋力が伸びるときの、神経と筋肉の役割</a><span>Am J Phys Med. 1979;58(3):115-130</span></li><li><a href="https://doi.org/10.1037/0033-295X.84.2.191" rel="noopener">Bandura：自己効力感の理論</a><span>Psychological Review. 1977;84(2):191-215</span></li></ol></section>
+    <section class="sec" aria-labelledby="s1"><h2 id="s1">結論から</h2>
+      <p>筋トレは、遠回りではありません。次の3つの前提から、そう言えます。</p>
+      <ol class="premises">
+        <li><span class="pn">前提①</span><div><b>「自分ならできる」と思えると、人は挑める</b><span class="d">心理学の「自己効力感」という考え方</span></div></li>
+        <li><span class="pn">前提②</span><div><b>その感覚は、自分でやり遂げた経験で育つ</b><span class="d">4つの材料のうち、いちばん強いのが「達成経験」</span></div></li>
+        <li><span class="pn">前提③</span><div><b>筋トレは、「できた」が数字ではっきりわかる</b><span class="d">16週 × 週6日 ＝ 96回の「できた」を積み重ねられる</span></div></li>
+      </ol>
+      <div class="thus" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M15 3v20M6 15l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="concl"><span class="pn">結論</span><b>だから筋トレは、自分を変えるための最初の段階。遠回りではない。</b></div>
+    </section>
+
+    <section class="sec" aria-labelledby="s2"><h2 id="s2">前提①　自己効力感とは</h2>
+      <p>心理学者のアルバート・バンデューラ（スタンフォード大学）が、1977年に示した考え方です。ある行動を「自分ならできる」と思える感覚を、<b>自己効力感</b>と呼びます。</p>
+      <p>バンデューラは、この感覚が、どれだけ努力するか、壁にぶつかったときにどれだけ粘れるかを左右すると考えました。</p>
+      <p>やりたいことがあるのに踏み出せないのは、才能や意志が足りないからではなく、「自分ならできる」と思える材料が、まだ足りていないだけかもしれません。</p>
+    </section>
+
+    <section class="sec" aria-labelledby="s3"><h2 id="s3"><span>前提②　いちばんの材料は、<span class="nw">達成経験</span></span></h2>
+      <p>バンデューラは、この感覚を育てる材料を、4つにまとめました。</p>
+      <ol class="src4">
+        <li class="top"><div><b>達成経験<em>いちばん強い</em></b><span class="d">自分でやって、できた</span></div></li>
+        <li><div><b>代理経験</b><span class="d">人ができるのを見る</span></div></li>
+        <li><div><b>言語的説得</b><span class="d">人から「できる」と言われる</span></div></li>
+        <li><div><b>生理的・情動的状態</b><span class="d">体と気持ちの調子</span></div></li>
+      </ol>
+      <p>なかでも強いのが、①の達成経験です。自分の力でやり遂げた経験は、「自分はできる」のいちばん確かな証拠になるからです。</p>
+      <p>ヘビが苦手な人を対象にした研究でも、治療者がやるのを見ただけの人より、自分で少しずつやってみた人のほうが、「できる」という感覚が大きく育ちました。</p>
+      <div class="pair two">
+        <div class="see"><h3>見る（代理経験）</h3><ul><li>SNSで、成功している人を見る<span>自分まで、優秀になった気がする</span></li></ul><span class="res">自分の「できた」は、増えていない</span></div>
+        <div class="ok"><h3>やる（達成経験）</h3><ul><li>決めた日に、ジムへ行く<span>決めた重さを、決めた回数挙げる</span></li></ul><span class="res">自分の「できた」が、1つ増える</span></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s4"><h2 id="s4"><span>前提③　筋トレは、「できた」が<span class="nw">数字でわかる</span></span></h2>
+      <ul class="dots">
+        <li><b>決めた日に、ジムへ行けた</b><span>週6日、行くと決めた日に行く。それだけで、1つの「できた」です。</span></li>
+        <li><b>決めた重さを、決めた回数挙げられた</b><span>挙がったか、挙がらなかったか。結果がその場で、はっきりわかります。</span></li>
+        <li><b>先週より、少し重く挙げられた</b><span>重さ（kg）と回数が記録に残るので、伸びが目で見えます。</span></li>
+        <li><b>始めて数週間は、伸びを感じやすい</b><span>最初の数週間は、神経が体の使い方を覚えて、重量が伸びやすい時期です。</span></li>
+      </ul>
+      <figure class="chart">
+        <p class="g96"><span class="num">16</span>週 × 週<span class="num">6</span>日 ＝ <b><span class="num">96</span>回</b>の「できた」</p>
+        <svg viewBox="0 0 360 148" role="img" aria-labelledby="gt gd"><title id="gt">96回の「できた」</title><desc id="gd">16週間、週6日のトレーニングを、1回1マスで並べた図。全部で96マス。週を追うごとに色が濃くなる。</desc><rect x="34" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.38"/><rect x="34" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.38"/><rect x="34" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.38"/><rect x="34" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.38"/><rect x="34" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.38"/><rect x="34" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.38"/><rect x="54" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.42"/><rect x="54" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.42"/><rect x="54" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.42"/><rect x="54" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.42"/><rect x="54" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.42"/><rect x="54" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.42"/><rect x="74" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.46"/><rect x="74" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.46"/><rect x="74" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.46"/><rect x="74" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.46"/><rect x="74" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.46"/><rect x="74" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.46"/><rect x="94" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.50"/><rect x="94" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.50"/><rect x="94" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.50"/><rect x="94" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.50"/><rect x="94" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.50"/><rect x="94" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.50"/><rect x="114" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.55"/><rect x="114" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.55"/><rect x="114" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.55"/><rect x="114" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.55"/><rect x="114" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.55"/><rect x="114" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.55"/><rect x="134" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.59"/><rect x="134" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.59"/><rect x="134" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.59"/><rect x="134" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.59"/><rect x="134" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.59"/><rect x="134" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.59"/><rect x="154" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.63"/><rect x="154" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.63"/><rect x="154" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.63"/><rect x="154" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.63"/><rect x="154" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.63"/><rect x="154" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.63"/><rect x="174" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.67"/><rect x="174" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.67"/><rect x="174" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.67"/><rect x="174" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.67"/><rect x="174" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.67"/><rect x="174" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.67"/><rect x="194" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.71"/><rect x="194" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.71"/><rect x="194" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.71"/><rect x="194" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.71"/><rect x="194" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.71"/><rect x="194" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.71"/><rect x="214" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.75"/><rect x="214" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.75"/><rect x="214" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.75"/><rect x="214" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.75"/><rect x="214" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.75"/><rect x="214" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.75"/><rect x="234" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.79"/><rect x="234" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.79"/><rect x="234" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.79"/><rect x="234" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.79"/><rect x="234" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.79"/><rect x="234" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.79"/><rect x="254" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.83"/><rect x="254" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.83"/><rect x="254" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.83"/><rect x="254" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.83"/><rect x="254" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.83"/><rect x="254" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.83"/><rect x="274" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.88"/><rect x="274" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.88"/><rect x="274" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.88"/><rect x="274" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.88"/><rect x="274" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.88"/><rect x="274" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.88"/><rect x="294" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.92"/><rect x="294" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.92"/><rect x="294" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.92"/><rect x="294" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.92"/><rect x="294" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.92"/><rect x="294" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.92"/><rect x="314" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.96"/><rect x="314" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.96"/><rect x="314" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.96"/><rect x="314" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.96"/><rect x="314" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.96"/><rect x="314" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="0.96"/><rect x="334" y="8" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="1.00"/><rect x="334" y="28" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="1.00"/><rect x="334" y="48" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="1.00"/><rect x="334" y="68" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="1.00"/><rect x="334" y="88" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="1.00"/><rect x="334" y="108" width="16" height="16" rx="4" fill="#E2B54A" fill-opacity="1.00"/><text x="26" y="20" text-anchor="end" font-size="11" fill="#5B6478">1日</text><text x="26" y="120" text-anchor="end" font-size="11" fill="#5B6478">6日</text><text x="42" y="142" text-anchor="middle" font-size="11" fill="#5B6478">1週</text><text x="102" y="142" text-anchor="middle" font-size="11" fill="#5B6478">4</text><text x="182" y="142" text-anchor="middle" font-size="11" fill="#5B6478">8</text><text x="262" y="142" text-anchor="middle" font-size="11" fill="#5B6478">12</text><text x="342" y="142" text-anchor="middle" font-size="11" fill="#5B6478">16週</text></svg>
+        <figcaption>1マスが、1回のトレーニング。決めた日に行って、決めた重さを挙げられたら、1つの「できた」です。</figcaption>
+      </figure>
+      <p>1回1回が、自分でやって、できた経験です。だから筋トレは、達成経験を積むのに向いています。</p>
+    </section>
+
+    <section class="sec" aria-labelledby="s5"><h2 id="s5">筋トレで、「できる」は育つ</h2>
+      <p>筋トレを続けた人の自己効力感を調べた研究もあります。</p>
+      <ul class="study">
+        <li><span class="who">2024年・大人43人（平均45歳）</span><span class="what">16週間、バーベルを使った筋トレ</span><span class="then">筋トレを続けられる・乗り越えられるという自信（自己効力感）が、始める前より高くなった</span></li>
+        <li><span class="who">1988年・10代の女子</span><span class="what">12週間の筋トレ</span><span class="then">筋力が約40%伸びただけでなく、筋トレ以外のことも含めた自信や、「生活の中でうまくやれている」という感覚も高まった</span></li>
+      </ul>
+      <p>2つ目は、まだ小さな研究です。それでも、筋トレで育った「できる」が、ほかの場面にも広がる可能性を示しています。</p>
+    </section>
+
+    <section class="sec" aria-labelledby="s6"><h2 id="s6">だから、遠回りじゃない</h2>
+      <p>やりたいことに挑むには、「自分ならできる」という感覚が要ります。その感覚は、人を見るだけではなかなか育たず、自分でやって、できた経験で育ちます。</p>
+      <p>筋トレなら、その経験を、決めた日ごとに、数字つきで積み重ねられます。</p>
+      <ol class="stages"><li class=now><span class="st">段階1</span><b>筋トレ<em>いまここ</em></b><span class="d">決めた日にジムへ行き、決めた重さを挙げる</span></li><li><span class="st">段階2</span><b>16週間・96回の「できた」</b><span class="d">「自分ならできる」が育つ</span></li><li><span class="st">段階3</span><b>やりたかったこと・仕事</b><span class="d">育った感覚で、次の一歩を踏み出す</span></li></ol>
+      <p>だから筋トレは、遠回りではありません。自分を変えるための、最初の段階です。</p>
+    </section>
+
+    <section class="sec" aria-labelledby="s7"><h2 id="s7">よくある疑問</h2>
+      <dl class="qa">
+        <div><dt>Q. 筋トレじゃなくても、いいのでは？</dt><dd>A. ほかの方法でもかまいません。ただ、「できた」かどうかが数字ではっきりわかり、週6日くり返し積み重ねられる点で、筋トレは最初の段階にいちばん向いていると、私は考えています。</dd></div>
+        <div><dt>Q. キツいのは苦手です。</dt><dd>A. 毎回、限界まで追い込む必要はありません。「あと1回できる」ところで止めます（RPE9）。はじめての人や久しぶりの人は、最初の2週間を「慣らし」にして、軽めの重さから始められます。</dd></div>
+        <div><dt>Q. 行けない日があったら？</dt><dd>A. 1回行けなかっただけで、それまでの「できた」が消えるわけではありません。次に決めた日に行けば、また1つ積み上がります。</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec" aria-labelledby="s8"><h2 id="s8">参考にした研究</h2>
+      <ol class="refs">
+        <li><a href="https://doi.org/10.1037/0033-295X.84.2.191" rel="noopener">Bandura：自己効力感の理論（4つの材料・自分でやる経験の強さ）</a><span>Psychological Review. 1977;84(2):191-215</span></li>
+        <li><a href="https://doi.org/10.3389/fpsyg.2024.1439431" rel="noopener">Martinez Kercher ほか：16週間のバーベル筋トレと自己効力感（大人43人）</a><span>Frontiers in Psychology. 2024;15:1439431</span></li>
+        <li><a href="https://doi.org/10.1111/j.1559-1816.1988.tb00046.x" rel="noopener">Holloway ほか：12週間の筋トレと、生活の中の自信（10代の女子）</a><span>Journal of Applied Social Psychology. 1988;18(8):699-719</span></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/453338/" rel="noopener">Moritani &amp; deVries：筋力が伸びるときの、神経と筋肉の役割</a><span>Am J Phys Med. 1979;58(3):115-130</span></li>
+      </ol>
+    </section>
+
     <aside class="cta" aria-labelledby="c1"><h2 id="c1">最初の段階は、もう手元にあります</h2><p>16週間のプログラムは、ここから開けます。次は、何から始めるかを送ります。</p><a class="btn-gold" href="../menu.html">4ヶ月プログラムを開く</a></aside>
     <footer>
       <p>理学療法士 いどむ｜4ヶ月プログラムの資料</p>
