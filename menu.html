@@ -634,6 +634,8 @@ const round05 = x => Math.floor(x * 2 + 0.5 + 1e-9) / 2;
 const numIn = v => { const n = Number(String(v == null ? "" : v).replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(",", ".").trim()); return n > 0 && n < 600 ? n : null; };
 
 /* ---- 保存 ---- */
+/* 前のページ（program.html・初心者のターン）の記録があれば、このページの記録がまだないときだけ引き継ぐ */
+if (!TRY) { try { if (!localStorage.getItem(KEY)) { const old = localStorage.getItem("big3-16w-v1"); const o = old ? JSON.parse(old) : null; if (o && typeof o === "object" && o.logs && typeof o.logs === "object") localStorage.setItem(KEY, old); } } catch (e) {} }
 let S = null, saveOk = true;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || typeof S !== "object") S = { start: null, logs: {} };

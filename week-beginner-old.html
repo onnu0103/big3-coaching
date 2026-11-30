@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1週間メニュー（初心者のターン）｜4ヶ月プログラム</title>
+<meta name="description" content="MAXを入れると、初心者のターンの1週間の目安の重さが1画面で出ます。">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="icon" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 4ヶ月プログラムと同じ色：紺・金・プレートの色 */
+  :root {
+    --night: #0D1B3E; --night-3: #24418A; --on-night: #C9D2EA;
+    --gold: #E2B54A; --gold-hi: #F7E3A3; --gold-ink: #7A5A0E; --gold-tint: #FBF3DC;
+    --ink: #18213B; --muted: #5B6478; --hair: #DCE1EA; --floor: #EDF0F5; --paper: #FFFFFF;
+    --p6: #2E9E5B; --p6-ink: #1E7A45; --p6-tint: #E6F4EC; --p6-line: #BFE3CD;
+    --p7: #E3B10C; --p8: #2B5FD9; --p85: #1E46A8; --p9: #D7312B; --p10: #1C1C22;
+    --link: #2B5FD9; --focus: #F7B500; --err: #B3261E;
+    --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+    --num: "Barlow Condensed", "Noto Sans JP", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--floor); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; letter-spacing: .02em; }
+  button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 12px calc(20px + env(safe-area-inset-bottom)); }
+
+  /* 上の帯 */
+  .top { background: var(--night); color: #fff; padding: calc(9px + env(safe-area-inset-top)) 16px 9px; }
+  .top .in { max-width: 456px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+  .top h1 { margin: 0; font-size: 16px; font-weight: 900; color: var(--gold-hi); line-height: 1.3; }
+  .top .tag { margin-left: auto; flex: none; font-size: 12px; font-weight: 900; line-height: 1; padding: 6px 10px; border-radius: 999px; background: var(--gold); color: #1B1406; }
+  .pre .top .tag { background: var(--p6); color: #fff; }
+  .top .help-btn { flex: none; min-height: 36px; padding: 0 13px; border: 1.5px solid rgba(255,255,255,.4); border-radius: 999px; background: transparent; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+  /* MAXを入れる */
+  .inbox { background: var(--paper); border-radius: 16px; padding: 10px 12px 6px; margin-top: 10px; }
+  .ih { margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .ih b { color: var(--ink); }
+  .mrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mx { display: block; min-width: 0; }
+  .mx .ln { display: flex; align-items: baseline; gap: 4px; font-size: 12.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  .mx .est { font-style: normal; font-size: 10.5px; font-weight: 900; line-height: 1; padding: 3px 5px 2px; border-radius: 5px; background: var(--gold-tint); color: var(--gold-ink); }
+  .fld { display: flex; align-items: center; height: 46px; border: 1.5px solid var(--hair); border-radius: 10px; padding: 0 8px 0 10px; background: var(--paper); }
+  .fld:focus-within { border-color: var(--night); }
+  .fld.bad { border-color: var(--err); }
+  .fld input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0; font-family: var(--num); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fld input::placeholder { color: #A9B1C2; font-size: 17px; font-weight: 600; }
+  .fld i { font-style: normal; flex: none; font-size: 12px; color: var(--muted); margin-left: 2px; }
+
+  /* MAXがわからないとき */
+  .calc { margin-top: 4px; }
+  .calc summary { display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13px; font-weight: 700; color: var(--link); cursor: pointer; list-style: none; }
+  .calc summary::-webkit-details-marker { display: none; }
+  .calc summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s; }
+  .calc[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  .calc .cl { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .crow { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr) minmax(0, .95fr); gap: 6px; }
+  .crow select { height: 46px; min-width: 0; border: 1.5px solid var(--hair); border-radius: 10px; background: var(--paper); padding: 0 6px; font-size: 15px; }
+  .crow .fld input { font-size: 22px; }
+  .btn { display: block; width: 100%; min-height: 44px; margin-top: 8px; border: 0; border-radius: 10px; background: var(--night); color: #fff; font-size: 14.5px; font-weight: 900; cursor: pointer; }
+  .msg { margin: 6px 0 4px; min-height: 0; font-size: 13px; line-height: 1.55; }
+  .msg:empty { display: none; }
+  .msg.bad { color: var(--err); }
+
+  /* 1週間：横が日、縦が種目 */
+  .week { background: var(--paper); border-radius: 16px; padding: 8px 7px 6px; margin-top: 8px; }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 4px 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .cap b { color: var(--ink); font-size: 13px; }
+  .wt { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px 4px; }
+  .wt col.cl { width: 66px; }
+  .wt col.cr { width: 21px; }
+  .wt th, .wt td { padding: 0; text-align: center; vertical-align: middle; }
+  .wt thead th { font-family: var(--num); font-size: 18px; font-weight: 700; line-height: 1; padding: 4px 0 0; }
+  .wt thead th.cl { font-family: var(--sans); font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: left; padding-left: 1px; }
+  .wt tbody th { text-align: left; font-size: 12.5px; font-weight: 700; line-height: 1.25; letter-spacing: 0; white-space: nowrap; overflow: hidden; }
+  .wt td.c { height: 42px; border-radius: 8px; line-height: 1; white-space: nowrap; }
+  .wt td.c b { display: block; overflow: hidden; font-family: var(--num); font-size: 18.5px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .wt td.c b.l5 { font-size: 16px; }
+  .wt td.c small { display: block; margin-top: 3px; font-family: var(--num); font-size: 11px; font-weight: 600; letter-spacing: 0; opacity: .85; }
+  .wt td.c .only { font-family: var(--num); font-size: 13.5px; font-weight: 700; letter-spacing: 0; }
+  .wt td.p85 { background: var(--night); color: var(--gold-hi); }
+  .wt td.p70 { background: var(--night-3); color: #fff; }
+  .wt td.p60 { background: var(--floor); color: var(--ink); }
+  .wt td.pre { background: var(--p6-tint); color: var(--p6-ink); box-shadow: inset 0 0 0 1.5px var(--p6-line); }
+  .wt td.pre small { font-family: var(--sans); font-size: 9.5px; font-weight: 700; }
+  .wt td.none::after { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--hair); vertical-align: middle; }
+  .wt tr.sep th { padding: 5px 0 0 1px; border-top: 1px solid var(--hair); text-align: left; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .wt tr.ac th { font-size: 10.5px; color: var(--ink); }
+  .wt td.a { height: 25px; border-radius: 6px; background: var(--floor); font-family: var(--num); font-size: 13.5px; font-weight: 700; letter-spacing: 0; color: var(--ink); white-space: nowrap; }
+  .wt td.a i { display: block; overflow: hidden; font-style: normal; }
+  .wt td.a.none { background: transparent; }
+  .wt td.off { border-radius: 8px; background: var(--floor); color: var(--muted); }
+  .wt td.off span { display: inline-block; writing-mode: vertical-rl; font-size: 12px; font-weight: 700; letter-spacing: .4em; }
+
+  /* RPE */
+  .rpe { background: var(--paper); border-radius: 16px; padding: 12px 12px 8px; margin-top: 8px; }
+  .rpe h2 { margin: 0; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .rpe h2::before { content: ""; flex: none; width: 4px; height: 17px; border-radius: 2px; background: var(--gold); }
+  .rpe .rl { margin: 4px 0 6px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+  .rpe .rl b { color: var(--ink); }
+  .rpel { list-style: none; margin: 0; padding: 0; }
+  .rpel li { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 3px 0; border-top: 1px solid var(--hair); font-size: 13.5px; }
+  .rpel li:first-child { border-top: 0; }
+  .rpel li.over { opacity: .42; }
+  .rpel li .lim { margin-left: auto; flex: none; font-size: 11px; font-weight: 900; line-height: 1; padding: 4px 8px; border-radius: 999px; background: var(--gold-tint); color: var(--gold-ink); }
+  .rp { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 46px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--c); color: var(--t, #fff); font-family: var(--num); font-size: 16px; font-weight: 700; letter-spacing: 0; }
+
+  /* 使い方（チュートリアル） */
+  .tut { position: fixed; inset: 0; z-index: 60; }
+  .tut-hole { position: fixed; border-radius: 14px; box-shadow: 0 0 0 200vmax rgba(8,16,40,.74); outline: 2.5px solid var(--gold); pointer-events: none;
+    transition: top .22s ease-out, left .22s ease-out, width .22s ease-out, height .22s ease-out; }
+  .tut-box { position: fixed; left: 12px; right: 12px; max-width: 440px; margin: 0 auto; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 14px 16px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .tut-box .tut-n { margin: 0; font-family: var(--num); font-size: 15px; font-weight: 700; color: var(--gold-ink); letter-spacing: .04em; }
+  .tut-box h2 { margin: 2px 0 0; font-size: 16.5px; font-weight: 900; line-height: 1.45; }
+  .tut-box p { margin: 4px 0 0; font-size: 14px; line-height: 1.7; }
+  .tut-btns { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .tut-btns .sp { flex: 1; }
+  .tut-btns .tb { min-height: 44px; padding: 4px 16px; border: 2px solid var(--night); border-radius: 999px; background: var(--paper); color: var(--night); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .tut-btns .tb.primary { background: var(--night); color: #fff; }
+  .tut-btns [hidden] { display: none; }
+  .tut-skip { border: 0; background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 700; min-height: 44px; padding: 0 4px; text-decoration: underline; cursor: pointer; }
+  body.tut-on { overflow: hidden; }
+
+  /* 下のメモ */
+  .notes { margin: 10px 4px 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+  .notes li { position: relative; padding-left: 12px; }
+  .notes li::before { content: ""; position: absolute; left: 1px; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+  .notes b { color: var(--ink); }
+  .links { margin: 12px 4px 0; display: grid; gap: 6px; }
+  .links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+  .links a::after { content: ""; flex: none; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-top: 2px solid var(--muted); transform: rotate(45deg); }
+  .links a small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+  .fine { margin: 14px 4px 0; font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .fine a { color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 359px) {
+    .c .kg { font-size: 22px; }
+    .hd span { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .tut-hole { transition: none; } }
+</style>
+</head>
+<body class="pre">
+<header class="top"><div class="in"><h1>1週間メニュー</h1><span class="tag">初心者のターン</span><button class="help-btn" id="tutBtn" type="button">使い方</button></div></header>
+<main class="wrap">
+  <section class="inbox" aria-labelledby="ih">
+    <p class="ih" id="ih"></p>
+    <div class="mrow" id="mrow"></div>
+    <div id="calcSlot"></div>
+  </section>
+  <section class="week" aria-label="1週間のメニュー">
+    <p class="cap"><b id="capL"></b><span id="capR">数字はkg</span></p>
+    <div id="wk"></div>
+  </section>
+  <section class="rpe" id="rpe" aria-labelledby="rpeH"><h2 id="rpeH">RPE（きつさのめやす）</h2><p class="rl" id="rpeL"></p><ul class="rpel" id="rpeList"></ul></section>
+  <ul class="notes" id="notes"></ul>
+  <nav class="links" id="links" aria-label="ほかのページ"></nav>
+  <p class="fine">成果には個人差があります。痛み・しびれがある日は中止して、医療機関に相談してください。<br><a href="terms.html">利用規約</a>　<a href="privacy.html">プライバシーポリシー</a>　© いどむ</p>
+</main>
+<script>
+"use strict";
+const MODE = "pre";
+const D = {"days":[{"n":1,"name":"ベンチ重め","items":[["bench",85],["squat",70],["abs","acc"]]},{"n":2,"name":"デッド重め","items":[["deadlift",85],["lateral","acc"],["calf","acc"]]},{"n":3,"name":"中くらい","items":[["bench",70],["squat",70],["pullup","acc"],["curl","acc"]]},{"n":4,"name":"ベンチ重め","items":[["bench",85],["deadlift",60],["lateral","acc"],["abs","acc"]]},{"n":5,"name":"軽め","items":[["bench",60],["pullup","acc"],["lateral","acc"],["curl","acc"],["calf","acc"]]},{"n":6,"name":"スクワット重め","items":[["squat",85],["bench",70],["pullup","acc"],["curl","acc"]]},{"n":7,"name":"休み","items":[]}],"acc":{"pullup":"5〜10","lateral":"12〜20","curl":"8〜12","calf":"10〜15","abs":"10〜20"},"rpe":[[6,"あと4回できた"],[6.5,"あと3〜4回できた"],[7,"あと3回できた"],[7.5,"あと2〜3回できた"],[8,"あと2回できた"],[8.5,"あと1〜2回できた"],[9,"あと1回できた"]],"maxf":{"5":1.35,"5.5":1.33,"6":1.31,"6.5":1.29,"7":1.27,"7.5":1.25,"8":1.23,"8.5":1.21,"9":1.19,"9.5":1.18,"10":1.16},"rpeCapPre":7,"rpeCapPost":9,"p5":{"5":73.9,"5.5":75.1,"6":76.2,"6.5":77.4,"7":78.6,"7.5":79.9,"8":81.1,"8.5":82.4,"9":83.7,"9.5":85.0,"10":86.3},"sets":3,"reps":5,"accSets":3};
+const RPE_CAP = MODE === "pre" ? D.rpeCapPre : D.rpeCapPost;   /* どのセットも、ここまで（卒業前RPE7・卒業後RPE9） */
+const PRE_PCT = D.p5[String(D.rpeCapPre)];                       /* 卒業前の目安：5回でRPE7になる重さ＝MAXの78.6% */
+const BIG3 = ["squat", "bench", "deadlift"];
+const SHORT = { squat: "スクワット", bench: "ベンチ", deadlift: "デッド" };
+const NAME = { squat: "スクワット", bench: "ベンチプレス", deadlift: "デッドリフト" };
+const ACC = { pullup: "懸垂", lateral: "サイドレイズ", curl: "アームカール", calf: "カーフレイズ", abs: "腹筋" };
+const RPES = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10];
+const KEY = MODE === "pre" ? "big3-week-pre-v1" : "big3-week-v1";
+
+/* 重さ＝MAXの%（2.5kg刻みに丸める。丸め方はアプリと同じ） */
+const round25 = x => Math.floor(x / 2.5 + 0.5 + 1e-9) * 2.5;
+const round05 = x => Math.floor(x * 2 + 0.5 + 1e-9) / 2;
+const kgAt = (mx, pct) => round25(mx * pct / 100);
+const maxFromSet = (kg, rpe) => { const f = D.maxf[String(rpe)]; return f && kg > 0 ? round05(kg * f) : null; };
+const kgText = v => (Math.round(v * 100) / 100).toString();
+const r2 = r => String(Math.round(r * 2) / 2);
+const numIn = v => {
+  const s = String(v == null ? "" : v).replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[,，]/g, ".").replace(/kg|ｋｇ/gi, "").trim();
+  if (s === "") return null;
+  const n = Number(s);
+  return n > 0 && n < 600 ? n : NaN;
+};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* 入れた数字を覚えておく（このブラウザだけ） */
+let M = {};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.m && typeof s.m === "object") M = s.m; } catch (e) { M = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, m: M })); } catch (e) {} }
+const maxOf = l => (M[l] && M[l].kg > 0 ? M[l].kg : null);
+
+/* ---- 入力欄 ---- */
+document.getElementById("ih").innerHTML = MODE === "pre"
+  ? "<b>MAX</b>＝今の自分で1回挙げられる重さ（測らなくてOK）。わからない種目は空欄でOK。"
+  : "<b>MAX</b>＝今の自分で1回挙げられる重さ（測らなくてOK）";
+document.getElementById("mrow").innerHTML = BIG3.map(l =>
+  '<label class="mx" for="m-' + l + '"><span class="ln">' + SHORT[l] + '<em class="est" id="e-' + l + '" hidden>推定</em></span>' +
+  '<span class="fld" id="f-' + l + '"><input id="m-' + l + '" data-l="' + l + '" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="MAX" aria-label="' + NAME[l] + 'のMAX（kg）"><i>kg</i></span></label>'
+).join("");
+if (MODE === "post") {
+  document.getElementById("calcSlot").innerHTML =
+    '<details class="calc" id="calc"><summary>MAXがわからないとき（5回の重さから出す）</summary>' +
+    '<p class="cl">最近「5回」できた重さと、そのときのRPEから、推定MAXを出してMAXの欄に入れます。</p>' +
+    '<div class="crow"><select id="cLift" aria-label="種目">' + BIG3.map(l => '<option value="' + l + '">' + SHORT[l] + "</option>").join("") + "</select>" +
+    '<span class="fld" id="fc"><input id="cKg" type="text" inputmode="decimal" autocomplete="off" placeholder="重さ" aria-label="5回できた重さ（kg）"><i>kg×5回</i></span>' +
+    '<select id="cRpe" aria-label="そのときのRPE">' + RPES.map(v => '<option value="' + v + '"' + (v === 8 ? " selected" : "") + ">RPE " + r2(v) + "</option>").join("") + "</select></div>" +
+    '<button class="btn" type="button" id="cGo">推定MAXを入れる</button><p class="msg" id="cMsg" role="status"></p></details>';
+}
+
+/* ---- 1週間 ---- */
+document.getElementById("capL").textContent = "BIG3：5回×" + D.sets + "セット・RPE" + r2(RPE_CAP) + "まで";
+const wk = document.getElementById("wk");
+const TRAIN = D.days.filter(d => d.items.length), REST = D.days.filter(d => !d.items.length);
+/* 卒業前の目安は、RPEを超えないように2.5kg刻みで切り下げ */
+const preKg = mx => Math.floor(mx * PRE_PCT / 100 / 2.5 + 1e-9) * 2.5;
+const ACCS = Object.keys(D.acc);
+/* BIG3のマス：卒業後は kg と %、初心者は 目安の kg（MAXがなければ 上限のRPE） */
+function tdBig(lift, d) {
+  const it = d.items.find(([x, p]) => x === lift && p !== "acc");
+  if (!it) return '<td class="c none"><span class="sr">なし</span></td>';
+  const pct = it[1], mx = maxOf(lift);
+  const num = kg => { const s = kgText(kg); return "<b" + (s.length >= 5 ? ' class="l5"' : "") + ">" + s + "</b>"; };
+  if (MODE === "pre") {
+    if (mx == null) return '<td class="c pre"><span class="only">RPE' + r2(RPE_CAP) + "</span></td>";
+    return '<td class="c pre">' + num(preKg(mx)) + "<small>目安</small></td>";
+  }
+  const cls = pct >= 85 ? "p85" : pct >= 70 ? "p70" : "p60";
+  if (mx == null) return '<td class="c ' + cls + '"><span class="only">' + pct + "%</span></td>";
+  return '<td class="c ' + cls + '">' + num(kgAt(mx, pct)) + "<small>" + pct + "%</small></td>";
+}
+function tdAcc(lift, d) {
+  if (!d.items.some(([x, p]) => x === lift && p === "acc")) return '<td class="a none"><span class="sr">なし</span></td>';
+  return '<td class="a"><i>' + esc(String(D.acc[lift]).replace("〜", "–")) + '</i><span class="sr">回</span></td>';
+}
+function render() {
+  const rows = BIG3.length + 1 + ACCS.length;
+  let h = '<table class="wt"><caption class="sr">1週間のメニュー（横が日目、縦が種目）</caption><colgroup><col class="cl">' +
+    TRAIN.map(() => "<col>").join("") + REST.map(() => '<col class="cr">').join("") + "</colgroup>" +
+    '<thead><tr><th scope="col" class="cl">日目</th>' + D.days.map(d => '<th scope="col">' + d.n + "</th>").join("") + "</tr></thead><tbody>";
+  BIG3.forEach((l, i) => {
+    h += '<tr class="b3"><th scope="row">' + SHORT[l] + "</th>" + TRAIN.map(d => tdBig(l, d)).join("") +
+      (i === 0 ? REST.map(() => '<td class="off" rowspan="' + rows + '"><span>休み</span></td>').join("") : "") + "</tr>";
+  });
+  h += '<tr class="sep"><th scope="rowgroup" colspan="' + (TRAIN.length + 1) + '">補助：' + D.accSets + "セット・数字は回数</th></tr>";
+  ACCS.forEach(l => { h += '<tr class="ac"><th scope="row">' + esc(ACC[l]) + "</th>" + TRAIN.map(d => tdAcc(l, d)).join("") + "</tr>"; });
+  wk.innerHTML = h + "</tbody></table>";
+  BIG3.forEach(l => { document.getElementById("e-" + l).hidden = !(M[l] && M[l].est && maxOf(l) != null); });
+  fit();
+}
+function fit() {
+  wk.querySelectorAll("td.c b, td.a i, tbody th").forEach(el => {
+    el.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    const min = el.tagName === "TH" ? 9 : 11;
+    while (el.scrollWidth > el.clientWidth + 0.5 && fs > min && n++ < 30) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
+}
+let fitT = 0;
+addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fit, 120); });
+if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", fit); }
+addEventListener("load", () => { fit(); setTimeout(fit, 1500); });
+
+/* ---- 操作 ---- */
+function readInput(inp, manual) {
+  const l = inp.dataset.l, v = numIn(inp.value), f = document.getElementById("f-" + l);
+  f.classList.toggle("bad", Number.isNaN(v));
+  if (v == null || Number.isNaN(v)) delete M[l];
+  else M[l] = { kg: round05(v), est: manual ? false : !!(M[l] && M[l].est) };
+  save(); render();
+}
+BIG3.forEach(l => {
+  const inp = document.getElementById("m-" + l);
+  if (maxOf(l) != null) inp.value = kgText(maxOf(l));
+  inp.addEventListener("input", () => readInput(inp, true));
+  inp.addEventListener("blur", () => { const v = maxOf(l); if (v != null) inp.value = kgText(v); });
+});
+if (MODE === "post") {
+  const msg = document.getElementById("cMsg");
+  document.getElementById("cGo").addEventListener("click", () => {
+    const l = document.getElementById("cLift").value, kg = numIn(document.getElementById("cKg").value), rpe = Number(document.getElementById("cRpe").value);
+    const ok = kg != null && !Number.isNaN(kg);
+    document.getElementById("fc").classList.toggle("bad", !ok);
+    if (!ok) { msg.className = "msg bad"; msg.textContent = "5回できた重さを数字で入れてください（例：60）。"; return; }
+    const m = maxFromSet(round05(kg), rpe);
+    M[l] = { kg: m, est: true };
+    document.getElementById("m-" + l).value = kgText(m);
+    document.getElementById("f-" + l).classList.remove("bad");
+    save(); render();
+    msg.className = "msg";
+    msg.textContent = NAME[l] + "の推定MAXは" + kgText(m) + "kgです（" + kgText(round05(kg)) + "kg×5回・RPE" + r2(rpe) + "）。表の重さを変えました。";
+  });
+}
+
+/* ---- RPE（きつさのめやす） ---- */
+function rpeTone(r) {
+  if (r <= 6) return ["var(--p6)", "#fff"];
+  if (r <= 7) return ["var(--p7)", "#1B1406"];
+  if (r <= 8) return ["var(--p8)", "#fff"];
+  if (r <= 8.5) return ["var(--p85)", "#fff"];
+  if (r <= 9.5) return ["var(--p9)", "#fff"];
+  return ["var(--p10)", "#fff"];
+}
+const capText = (D.rpe.find(([r]) => r === RPE_CAP) || [0, ""])[1].replace("できた", "できる");
+document.getElementById("rpeL").innerHTML = "BIG3の1セット（5回）をやり終えたとき、あと何回できそうだったかの数字です。" +
+  (MODE === "pre"
+    ? "<b>卒業前は、フォームが崩れない重さで、RPE" + r2(RPE_CAP) + "（" + capText + "）まで。</b>目安の重さでもRPE" + r2(RPE_CAP) + "を超えるなら、軽くしてください。"
+    : "<b>どのセットもRPE" + r2(RPE_CAP) + "（" + capText + "）まで。</b>超えそうなら、次のセットで重さを下げてください。");
+document.getElementById("rpeList").innerHTML = D.rpe.map(([r, t]) => {
+  const [c, tc] = rpeTone(r);
+  return '<li class="' + (r > RPE_CAP ? "over" : "") + '"><span class="rp" style="--c:' + c + ";--t:" + tc + '">' + r2(r) + "</span><span>" + esc(t) + "</span>" +
+    (r === RPE_CAP ? '<span class="lim">ここまで</span>' : "") + "</li>";
+}).join("") + '<li class="over"><span class="rp" style="--c:var(--p10)">9.5以上</span><span>このプログラムでは使いません</span></li>';
+
+/* ---- 下のメモとリンク ---- */
+const NOTES = MODE === "pre" ? [
+  "BIG3をやった日は、動画をLINEで送ってください。卒業ラインを満たしているか、理学療法士が確かめます。"
+] : [
+  "毎週同じメニューです。MAXが上がったら、上の数字を入れ直してください。"
+];
+document.getElementById("notes").innerHTML = NOTES.map(x => "<li>" + x + "</li>").join("");
+document.getElementById("links").innerHTML = MODE === "pre"
+  ? '<a href="week.html"><span>卒業した種目がある人は<small>卒業後の1週間メニュー</small></span></a>' +
+    '<a href="program-beginner.html"><span>記録をつけるなら<small>初心者のターン（毎日のメニューと記録）</small></span></a>'
+  : '<a href="week-beginner.html"><span>まだ卒業していない種目は<small>初心者のターンの1週間メニュー</small></span></a>' +
+    '<a href="program.html"><span>記録をつけるなら<small>4ヶ月プログラム（毎日のメニューと記録）</small></span></a>';
+
+/* ---- 使い方（チュートリアル）：はじめて開いたときに1回。上の「使い方」からいつでも ---- */
+const UI_KEY = "big3-week-ui";
+let UI = {};
+try { UI = JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch (e) { UI = {}; }
+function saveUI() { try { localStorage.setItem(UI_KEY, JSON.stringify(UI)); } catch (e) {} }
+const TUT = {
+  post: [
+    ["#mrow", "MAXを入れる", "今の自分で1回挙げられる重さを、kgで入れます。測らなくて大丈夫です。入れると、下の表の数字がすぐ変わります。"],
+    ["#calc", "MAXがわからないとき", "最近5回できた重さと、そのときのRPEを入れると、推定MAXが欄に入ります。"],
+    ["#wk thead", "横が日にち", "1〜6日目がトレーニング、7日目は休みです。その日の列を、上から順にやります。"],
+    ["#wk tr.b3", "BIG3の重さ（kg）", "5回×3セット。小さい数字は、MAXの何%か。色が濃いほど重い日です。"],
+    ["#wk tr.sep, #wk tr.ac", "補助種目", "数字は回数です。どれも3セット。"],
+    ["#rpe", "RPE（きつさのめやす）", "どのセットもRPE" + r2(RPE_CAP) + "（" + capText + "）まで。超えそうなら、次のセットで重さを下げます。"],
+    ["#tutBtn", "いつでも見返せます", "この説明は、上の「使い方」から、もう一度見られます。"]
+  ],
+  pre: [
+    ["#mrow", "MAXを入れる（空欄でもOK）", "今の自分で1回挙げられる重さを、kgで入れます。測らなくて大丈夫です。入れた種目は、表に目安の重さが出ます。"],
+    ["#wk thead", "横が日にち", "1〜6日目がトレーニング、7日目は休みです。その日の列を、上から順にやります。"],
+    ["#wk tr.b3", "BIG3は5回×3セット", "緑の数字は、5回でRPE" + r2(RPE_CAP) + "になる目安の重さ（MAXの約" + Math.round(PRE_PCT) + "%）です。きつければ軽くしてください。MAXが空欄の種目は「RPE" + r2(RPE_CAP) + "」と出ます。"],
+    ["#wk tr.sep, #wk tr.ac", "補助種目", "数字は回数です。どれも3セット。"],
+    ["#rpe", "RPE（きつさのめやす）", "卒業前は、フォームが崩れない重さで、RPE" + r2(RPE_CAP) + "（" + capText + "）まで。"],
+    ["#notes", "動画をLINEへ", "BIG3をやった日は、動画をLINEで送ってください。理学療法士が卒業ラインを確かめます。"],
+    ["#tutBtn", "いつでも見返せます", "この説明は、上の「使い方」から、もう一度見られます。"]
+  ]
+};
+let tutI = -1, tutSteps = [], tutEl = null, tutLast = null;
+function tutRect(sel) {
+  const els = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length);
+  if (!els.length) return null;
+  let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+  els.forEach(e => { const q = e.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
+  return { left: l, top: t, right: r, bottom: b, width: r - l, height: b - t };
+}
+function tutStart() {
+  tutSteps = TUT[MODE].filter(([sel]) => tutRect(sel));
+  if (!tutSteps.length) return;
+  tutEnd(false);
+  tutLast = document.activeElement;
+  if (tutLast && tutLast.blur) tutLast.blur();
+  tutEl = document.createElement("div");
+  tutEl.className = "tut";
+  tutEl.innerHTML = '<div class="tut-hole" aria-hidden="true"></div>' +
+    '<div class="tut-box" role="dialog" aria-modal="true" aria-labelledby="tutT" aria-describedby="tutD">' +
+    '<p class="tut-n" id="tutN"></p><h2 id="tutT"></h2><p id="tutD"></p>' +
+    '<div class="tut-btns"><button type="button" class="tut-skip" id="tutSkip">スキップ</button><span class="sp"></span>' +
+    '<button type="button" class="tb" id="tutBack">戻る</button><button type="button" class="tb primary" id="tutNext">次へ</button></div></div>';
+  document.body.appendChild(tutEl);
+  document.body.classList.add("tut-on");
+  tutEl.addEventListener("click", e => {
+    if (e.target.closest("#tutNext")) { if (tutI < tutSteps.length - 1) tutGo(tutI + 1); else tutEnd(true); }
+    else if (e.target.closest("#tutBack")) { if (tutI > 0) tutGo(tutI - 1); }
+    else if (e.target.closest("#tutSkip")) tutEnd(true);
+  });
+  tutGo(0);
+}
+function tutGo(i) {
+  tutI = i;
+  const [sel, t, d] = tutSteps[i];
+  const rc = tutRect(sel);
+  if (!rc) { tutEnd(true); return; }
+  /* 光らせる所と説明の箱が、両方とも画面に入るように */
+  const vh = window.innerHeight, need = rc.height + 230;
+  const y = window.scrollY + rc.top - (need < vh ? Math.max(12, (vh - need) / 2) : 12);
+  window.scrollTo(0, Math.max(0, y));
+  tutEl.querySelector("#tutN").textContent = (i + 1) + " / " + tutSteps.length;
+  tutEl.querySelector("#tutT").textContent = t;
+  tutEl.querySelector("#tutD").textContent = d;
+  tutEl.querySelector("#tutBack").hidden = i === 0;
+  tutEl.querySelector("#tutSkip").hidden = i === tutSteps.length - 1;
+  tutEl.querySelector("#tutNext").textContent = i === tutSteps.length - 1 ? "はじめる" : "次へ";
+  requestAnimationFrame(() => { tutPlace(); tutEl.querySelector("#tutNext").focus({ preventScroll: true }); });
+}
+function tutPlace() {
+  if (!tutEl || tutI < 0) return;
+  const r = tutRect(tutSteps[tutI][0]);
+  if (!r) return;
+  const vh = window.innerHeight, vw = document.documentElement.clientWidth, pad = 6;
+  const top = Math.max(4, r.top - pad), bottom = Math.min(vh - 4, r.bottom + pad);
+  const hole = tutEl.querySelector(".tut-hole"), box = tutEl.querySelector(".tut-box");
+  hole.style.left = Math.max(4, r.left - pad) + "px";
+  hole.style.top = top + "px";
+  hole.style.width = Math.min(vw - 8, r.width + pad * 2) + "px";
+  hole.style.height = Math.max(0, bottom - top) + "px";
+  const bh = box.offsetHeight;
+  if (vh - bottom >= bh + 14) { box.style.top = (bottom + 10) + "px"; box.style.bottom = "auto"; }
+  else if (top >= bh + 14) { box.style.top = (top - bh - 10) + "px"; box.style.bottom = "auto"; }
+  else { box.style.top = "auto"; box.style.bottom = "12px"; }
+}
+function tutEnd(done) {
+  if (tutEl) { tutEl.remove(); tutEl = null; }
+  document.body.classList.remove("tut-on");
+  tutI = -1;
+  if (done) { UI["tut_" + MODE] = 1; saveUI(); window.scrollTo(0, 0); }
+}
+window.addEventListener("resize", () => tutPlace());
+window.addEventListener("scroll", () => tutPlace(), { passive: true });
+document.addEventListener("keydown", e => {
+  if (!tutEl) return;
+  if (e.key === "Escape") tutEnd(true);
+  else if (e.key === "ArrowRight") { if (tutI < tutSteps.length - 1) tutGo(tutI + 1); }
+  else if (e.key === "ArrowLeft") { if (tutI > 0) tutGo(tutI - 1); }
+});
+document.getElementById("tutBtn").addEventListener("click", () => tutStart());
+
+render();
+if (!UI["tut_" + MODE]) setTimeout(() => { if (!document.querySelector(".tut")) tutStart(); }, 600);
+</script>
+</body>
+</html>
