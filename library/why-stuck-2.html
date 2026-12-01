@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>なぜ、やりたいことが浮かんでも、すぐ忘れるのか？｜動けない理由②｜いどむの資料</title>
+<meta name="description" content="思いついたときは本気なのに、次の日には忘れている。その理由と、合図を決める「if-thenプラン」を3分で解説します。今日の一歩つき。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2e2494">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lav:#ebe9f7; --ink:#23222e; --mut:#55536a; --pp:#5a4aa8; --pp2:#6a4fd0; --lil:#b9a3ff;
+  --card:#f8f7fd; --hair:#dcd8ee; --dark:#262433; --deep:#3a2e7a; --tint:#e3def7;
+  --pink:#b8156e; --pinkt:#ffe3f1; --yel:#ffd24a; --focus:#f7b500;
+  --sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;
+  --num:"Barlow Condensed","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#d9d5ee;color:var(--ink);font:500 16.5px/1.85 var(--sans);letter-spacing:.02em;font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased;line-break:strict;overflow-wrap:anywhere}
+.pg{max-width:560px;margin:0 auto;background:var(--lav);overflow:hidden}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+b{font-weight:900}
+.k{color:var(--pp2);font-weight:900}
+.lil{color:var(--lil)}
+.num{font-family:var(--num);font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* 上の帯：12大特典の物語パートと同じグラデーション（藍→紫→マゼンタ） */
+.band{padding:calc(30px + env(safe-area-inset-top)) 22px 32px;text-align:center;color:#fff;background:linear-gradient(120deg,#2e2494 0%,#3d1973 46%,#de2784 100%)}
+.ser{display:inline-flex;align-items:center;gap:10px;margin:0;padding:5px 14px 5px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);font-size:13.5px;font-weight:800;letter-spacing:.06em}
+.ser .dots{display:inline-flex;gap:5px}
+.ser .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.ser .dots i.on{background:#fff}
+.band h1{margin:16px 0 0;font-size:clamp(24px,7vw,31px);font-weight:900;line-height:1.42;letter-spacing:.01em;text-shadow:0 4px 16px rgba(0,0,0,.25)}
+.band .time{margin:14px 0 0;font-size:13.5px;font-weight:700;color:#f1e9ff}
+
+/* 場面（セクション） */
+.sc{padding:34px 20px 8px}
+.sc:last-of-type{padding-bottom:34px}
+.lbl{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;font-weight:900}
+.lbl::before{content:"";flex:none;width:5px;height:22px;border-radius:2px;background:var(--pp)}
+.vt{position:relative;margin:0;padding-left:16px;font-size:clamp(21px,6vw,26px);font-weight:900;line-height:1.45}
+.vt::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:6px;border-radius:2px;background:var(--pp)}
+.p{margin:16px 0 0}
+.p.s{font-size:14.5px;color:var(--mut);line-height:1.8}
+.card{background:var(--card);border-radius:16px;box-shadow:0 10px 24px rgba(60,48,130,.13),inset 0 1px 0 #fff}
+
+/* 当てはまるチェック（押せる） */
+.chk{margin-top:14px;padding:2px 16px}
+.ck{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:15px 0;border:0;background:none;text-align:left;font-size:16px;font-weight:700;line-height:1.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ck+.ck{border-top:1.5px solid var(--hair)}
+.ck b{color:var(--pp2)}
+.ck i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #cfc8ee;background:#fff;transition:background-color .18s,border-color .18s}
+.ck[aria-pressed="true"] i{border-color:var(--pp);background:var(--pp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.hint{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--mut)}
+
+/* 「でも」でつないで、暗いパネルへ */
+.conn{position:relative;height:84px;display:grid;place-items:center}
+.conn::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--deep);transform:translateX(-50%)}
+.conn span{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--deep);color:#fff;font-size:16px;font-weight:900}
+.last{position:relative;padding:32px 18px 36px;border-radius:16px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,#34304a 0%,#262433 60%,#1d1b28 100%);box-shadow:0 16px 30px rgba(30,26,60,.32)}
+.last::before{content:"";position:absolute;left:50%;top:50%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(185,163,255,.14);box-shadow:0 0 0 38px rgba(185,163,255,.04),0 0 0 76px rgba(185,163,255,.03)}
+.last p{position:relative;margin:0}
+.last .s{font-size:15px;font-weight:800;color:#d8d2f2}
+.last .l2{margin-top:6px;font-size:clamp(23px,6.8vw,30px);font-weight:900;line-height:1.42}
+
+/* 理論カード（深い紫） */
+.th{margin-top:22px;padding:24px 18px 22px;border-radius:16px;background:var(--deep);color:#fff;text-align:center;box-shadow:0 14px 28px rgba(58,46,122,.32)}
+.th p{margin:0}
+.th .s{font-size:14px;font-weight:800;color:var(--tint)}
+.th .b{margin:6px 0 4px;font-size:clamp(27px,8vw,36px);font-weight:900;line-height:1.25;text-shadow:0 0 18px rgba(185,163,255,.55)}
+.th .d{font-size:16px;font-weight:900;color:#d9ccff;line-height:1.6}
+.th .who{margin-top:12px;font-size:12px;font-weight:500;color:#c3b9ec;line-height:1.6}
+
+/* 頭の中で起きていること（流れ） */
+.chain{margin:22px 0 0;padding:0;list-style:none;counter-reset:c}
+.chain li{position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--card);box-shadow:0 8px 18px rgba(60,48,130,.1);counter-increment:c}
+.chain li::before{content:counter(c);position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--pp);font:700 21px/1 var(--num)}
+.chain li+li{margin-top:30px}
+.chain li+li::after{content:"";position:absolute;left:50%;top:-24px;width:14px;height:14px;border-right:3px solid var(--deep);border-bottom:3px solid var(--deep);transform:translateX(-50%) rotate(45deg)}
+.chain b{display:block;font-size:16.5px;line-height:1.5}
+.chain span{display:block;font-size:13.5px;color:var(--mut);line-height:1.6}
+.chain li.end{background:var(--dark);color:#fff}
+.chain li.end::before{background:#fff;color:var(--dark)}
+.chain li.end b{color:var(--lil)}
+.chain li.end span{color:#d8d2f2}
+.cap{margin:0 0 -6px;text-align:center;font-size:13.5px;font-weight:900;color:var(--pp)}
+
+/* 夜のSNSの場面 */
+.night{position:relative;margin-top:34px;padding:34px 20px 38px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(70% 50% at 50% 34%,#2a2350 0%,#110f22 60%,#050508 100%)}
+.night .nl{position:relative;margin:0;display:inline-block;padding:4px 14px;border-radius:999px;border:1px solid rgba(185,163,255,.6);color:var(--lil);font-size:13.5px;font-weight:800;letter-spacing:.08em}
+.phone{position:relative;width:236px;margin:22px auto 0;padding:10px;border-radius:34px;background:#0b0b12;transform:rotate(-4deg);box-shadow:0 0 0 2px rgba(255,255,255,.08),0 0 60px rgba(150,130,255,.5),0 24px 50px rgba(0,0,0,.6)}
+.scr{border-radius:26px;background:linear-gradient(180deg,#f4f2ff,#e8e4ff);padding:20px 14px 16px;color:var(--ink);text-align:left}
+.post .ph{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
+.post .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff5f8f)}
+.post .tx{margin:10px 0 0;font-size:15px;font-weight:900;line-height:1.55}
+.post .re{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.post .re span{padding:3px 9px;border-radius:999px;background:#fff;font-size:11.5px;font-weight:800;color:#5a4aa8}
+.post .re .hrt{color:#e0245e}
+.night .w{position:relative;margin:30px 0 0;font-size:17px;font-weight:800;line-height:1.7}
+.wbox{position:relative;display:inline-block;margin:14px 0 0;padding:12px 18px;background:#fff;color:var(--pp);font-size:clamp(18px,5.4vw,22px);font-weight:900;line-height:1.55}
+
+/* 比べる行（よくある方法 ▶ 今日から） */
+.swap{margin-top:20px;display:grid;gap:12px}
+.sw{display:grid;grid-template-columns:1fr 26px 1fr;align-items:stretch}
+.sw .o,.sw .n{padding:11px 12px 12px;border-radius:12px;font-size:14.5px;font-weight:800;line-height:1.5}
+.sw em{display:inline-block;margin-top:6px;padding:1px 8px;border-radius:999px;font-style:normal;font-size:11.5px;font-weight:900}
+.sw .o em{background:#fff;color:#8a879e}
+.sw .n em{background:var(--yel);color:#2a1f00}
+.sw .o{background:#e6e4ee;color:#4a4860}
+.sw .n{background:var(--deep);color:#fff;box-shadow:0 8px 18px rgba(58,46,122,.25)}
+.sw small{display:block;margin-bottom:3px;font-size:11.5px;font-weight:900;letter-spacing:.04em}
+.sw .o small{color:#8a879e}
+.sw .n small{color:var(--lil)}
+.sw i{align-self:center;justify-self:center;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:11px solid var(--deep)}
+
+/* 2つ並び（①②） */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.two>div{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:16px 14px 16px;border-radius:14px;background:var(--card);box-shadow:0 8px 18px rgba(60,48,130,.1)}
+.two i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--pp);font:700 21px/1 var(--num);font-style:normal}
+.two b{margin-top:8px;font-size:18px;line-height:1.35}
+.two span{margin-top:4px;font-size:13.5px;font-weight:700;color:var(--mut);line-height:1.55}
+.two .on{background:var(--deep);color:#fff;box-shadow:0 12px 24px rgba(58,46,122,.3)}
+.two .on i{background:#fff;color:var(--deep)}
+.two .on span{color:var(--tint)}
+.two em{position:absolute;right:10px;top:12px;padding:3px 9px;border-radius:999px;background:var(--yel);color:#2a1f00;font-style:normal;font-size:11.5px;font-weight:900}
+.plus{display:grid;place-items:center;margin:8px 0;font-size:22px;font-weight:900;color:var(--deep)}
+
+/* 棒グラフ（2本の比較。値は棒の横に文字で） */
+.fig{margin-top:22px;padding:18px 16px 16px}
+.fig h3{margin:0;font-size:15px;font-weight:900;line-height:1.5}
+.fig h3 small{display:block;font-size:12px;font-weight:700;color:var(--mut)}
+.bars{margin:14px 0 0;padding:0;list-style:none}
+.bars li+li{margin-top:12px}
+.bars .lb{display:block;font-size:13.5px;font-weight:800;line-height:1.5}
+.bars .tr{display:flex;align-items:center;gap:10px;margin-top:4px}
+.bars .bar{height:22px;border-radius:0 4px 4px 0;background:#b7aee0;min-width:4px}
+.bars .on .bar{background:var(--deep)}
+.bars .v{flex:none;font:700 26px/1 var(--num);color:var(--ink)}
+.bars .v small{font:800 13px/1 var(--sans);margin-left:2px}
+.bars .on .lb{color:var(--deep)}
+.fig .note{margin:12px 0 0;font-size:13px;color:var(--mut);line-height:1.75}
+
+/* 大きな数字 */
+.stat{margin-top:20px;padding:22px 16px 20px;text-align:center}
+.stat .n{margin:0;font:700 74px/1 var(--num);color:var(--deep)}
+.stat .n small{font:900 22px/1 var(--sans);margin-left:4px}
+.stat .l{margin:10px 0 0;font-size:14.5px;font-weight:900;line-height:1.6}
+.stat .m{margin:6px 0 0;font-size:12.5px;color:var(--mut);line-height:1.7}
+
+/* 天びん（来週の予定／今日になると） */
+.scale{margin-top:22px;padding:18px 14px 18px;text-align:center}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--tint)}
+.seg button{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:900;color:var(--pp);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--deep);color:#fff;box-shadow:0 4px 10px rgba(58,46,122,.3)}
+.pan{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px;height:178px;margin-top:16px}
+.blk{display:grid;place-items:center;justify-self:center;width:100%;border-radius:14px;color:#fff;font-size:14.5px;font-weight:900;line-height:1.45;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.blk.cost{background:linear-gradient(180deg,#8f86b8,#6c6494)}
+.blk.gain{background:linear-gradient(180deg,#8a73e0,#5a4aa8)}
+.blk small{display:block;font-size:11.5px;font-weight:700;opacity:.9}
+.scale[data-v="next"] .cost{height:64px}
+.scale[data-v="next"] .gain{height:168px}
+.scale[data-v="today"] .cost{height:168px}
+.scale[data-v="today"] .gain{height:58px}
+.beam{height:6px;margin:6px 0 0;border-radius:3px;background:var(--deep)}
+.scale .say{margin:14px 0 0;min-height:3.4em;font-size:14.5px;font-weight:800;line-height:1.7}
+
+/* めんどうのはしご */
+.lad{margin:20px 0 0;padding:0;list-style:none}
+.lad li{position:relative;margin:0 auto;padding:13px 14px;border-radius:12px;background:#e6e4ee;font-size:15px;font-weight:900;line-height:1.45}
+.lad li+li{margin-top:16px}
+.lad li:nth-child(1){width:100%}
+.lad li:nth-child(2){width:92%}
+.lad li:nth-child(3){width:84%;background:var(--deep);color:#fff;box-shadow:0 10px 22px rgba(58,46,122,.3)}
+.lad span{position:absolute;right:10px;top:-10px;padding:2px 9px;border-radius:999px;background:#fff;color:var(--mut);font-size:11.5px;font-weight:900}
+.lad li:nth-child(3) span{background:var(--yel);color:#2a1f00}
+
+/* 今日の一歩 */
+.step{margin:34px 16px 0;padding:24px 18px 22px;border-radius:18px;background:#fff;border:3px solid var(--pp);box-shadow:0 14px 30px rgba(60,48,130,.16)}
+.step .tag{display:inline-block;margin:0;padding:4px 14px;border-radius:999px;background:var(--pp);color:#fff;font-size:13px;font-weight:900;letter-spacing:.06em}
+.step h2{margin:12px 0 0;font-size:clamp(20px,5.8vw,24px);font-weight:900;line-height:1.45}
+.step .p{margin-top:10px;font-size:15px}
+.fld{display:block;margin-top:14px}
+.fld span{display:block;font-size:13.5px;font-weight:900;color:var(--pp)}
+.fld[hidden]{display:none}
+.fld input{display:block;width:100%;margin-top:6px;padding:12px 12px;border:2px solid var(--hair);border-radius:10px;background:var(--card);font-size:16px;font-weight:700}
+.fld input:focus{border-color:var(--pp);outline:none;box-shadow:0 0 0 3px rgba(90,74,168,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:42px;padding:8px 14px;border:2px solid var(--hair);border-radius:999px;background:var(--card);font-size:14.5px;font-weight:800;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--deep);background:var(--deep);color:#fff}
+.say2{margin:16px 0 0;padding:14px 14px;border-radius:12px;background:var(--lav);font-size:17px;font-weight:900;line-height:1.7;text-align:center}
+.say2 .cue{color:var(--pp2);border-bottom:2px solid currentColor}
+.how{margin:14px 0 0;padding:0;list-style:none;counter-reset:h}
+.how li{position:relative;padding:8px 0 8px 40px;font-size:15.5px;font-weight:800;line-height:1.6;counter-increment:h}
+.how li::before{content:counter(h);position:absolute;left:0;top:7px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--pp);font:700 19px/1 var(--num)}
+.safe{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff4f4;border:1px solid #f1c4c4;color:#8a1c2a;font-size:13px;font-weight:700;line-height:1.7}
+.did{display:grid;place-items:center;width:132px;height:132px;margin:20px auto 0;border:0;border-radius:50%;background:radial-gradient(circle at 50% 35%,#8a73e0,#5a4aa8 70%);color:#fff;font-size:19px;font-weight:900;line-height:1.3;box-shadow:0 10px 0 #3a2e7a,0 18px 30px rgba(58,46,122,.35);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.did:active{transform:translateY(8px);box-shadow:0 2px 0 #3a2e7a,0 8px 16px rgba(58,46,122,.3)}
+.did[aria-pressed="true"]{background:radial-gradient(circle at 50% 35%,#35d16a,#04a948 70%);box-shadow:0 10px 0 #05833a,0 18px 30px rgba(6,199,85,.3)}
+.done{margin:16px 0 0;text-align:center}
+.done[hidden]{display:none}
+.done p{margin:0;font-size:16px;font-weight:900;line-height:1.7}
+.done p small{display:block;font-size:13.5px;font-weight:700;color:var(--mut)}
+.btn-line{display:block;margin:18px 0 0;padding:16px 18px;border-radius:999px;background:linear-gradient(180deg,#35d16a 0%,#06c755 55%,#04a948 100%);box-shadow:0 6px 0 #05833a,0 12px 22px rgba(6,199,85,.28);color:#fff;text-align:center;text-decoration:none;font-size:18px;font-weight:900;letter-spacing:.04em;line-height:1.35;transition:transform .12s,box-shadow .12s}
+.btn-line:active{transform:translateY(5px);box-shadow:0 1px 0 #05833a,0 5px 12px rgba(6,199,85,.25)}
+.btn-line span{margin-left:.5em;font-size:.8em}
+.step .note{margin:12px 0 0;font-size:12.5px;color:var(--mut);line-height:1.7;text-align:center}
+
+/* シリーズの目次 */
+.series{margin:30px 16px 0;padding:16px 16px 14px;border-radius:14px;background:var(--card);box-shadow:0 8px 18px rgba(60,48,130,.08)}
+.series p{margin:0;font-size:13.5px;font-weight:900;color:var(--mut)}
+.series ol{margin:8px 0 0;padding:0;list-style:none}
+.series li+li{border-top:1px solid var(--hair)}
+.series a{display:flex;align-items:center;gap:10px;padding:10px 0;text-decoration:none;font-size:15px;font-weight:800;line-height:1.5}
+.series i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--pp);font:700 17px/1 var(--num);font-style:normal}
+.series .on a{color:var(--pp2)}
+.series .on i{background:var(--pp);color:#fff}
+.series em{margin-left:auto;padding:1px 8px;border-radius:999px;background:var(--pinkt);color:var(--pink);font-style:normal;font-size:11px;font-weight:900}
+
+/* 無料面談（紺×金）：12大特典ページと同じブロック。理論のページでは、最後に1回だけ */
+.consult{margin-top:34px;padding:38px 18px 42px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#1d2560 0%,#0b1030 62%,#080c26 100%);border-top:1px solid rgba(212,175,55,.35);border-bottom:1px solid rgba(212,175,55,.35)}
+.consult__eyebrow{display:inline-block;margin:0 0 14px;padding:6px 16px;border:1px solid rgba(212,175,55,.75);border-radius:999px;color:#e9c96a;font-size:12.5px;font-weight:800;letter-spacing:.12em}
+.consult__lead{margin:0 0 10px;color:#fff;font-size:clamp(18px,5vw,23px);font-weight:900;line-height:1.65}
+.consult__lead em{font-style:normal;color:#f2d585}
+.consult__sub{margin:0 0 20px;color:#c4c9ea;font-size:14px;line-height:1.85}
+.consult__limit{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.consult__limit li{padding:7px 11px;border:1px solid rgba(212,175,55,.7);border-radius:999px;background:rgba(212,175,55,.1);color:#f2d585;font-size:12.5px;font-weight:800;letter-spacing:.03em;line-height:1;white-space:nowrap}
+.consult__limit li strong{color:#fff;font-size:1.15em;font-weight:900}
+.consult__btn{display:block;max-width:520px;margin:0 auto;padding:18px 20px;border-radius:999px;background:linear-gradient(180deg,#ffdd8a 0%,#f0c14b 55%,#d9a520 100%);box-shadow:0 7px 0 #a97b0d,0 14px 26px rgba(240,193,75,.26);color:#241a02;font-size:clamp(17px,4.6vw,21px);font-weight:900;letter-spacing:.04em;line-height:1.35;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.consult__btn:active{transform:translateY(6px);box-shadow:0 1px 0 #a97b0d,0 5px 12px rgba(240,193,75,.24)}
+.consult__btn span{margin-left:.5em}
+.consult__note{margin:14px 0 0;color:#98a0d0;font-size:12.5px;line-height:1.85}
+
+/* 参考にした研究・フッター */
+.refs{padding:28px 20px 6px}
+.refs h2{margin:0;font-size:15px;font-weight:900}
+.refs ol{margin:10px 0 0;padding-left:1.3em;font-size:13px;line-height:1.7;color:var(--mut)}
+.refs li+li{margin-top:8px}
+.refs a{color:#2b4fc0;font-weight:700}
+.refs span{display:block;font-size:12px}
+footer{padding:18px 20px calc(30px + env(safe-area-inset-bottom));font-size:12px;color:var(--mut);line-height:1.75}
+footer p{margin:4px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="pg">
+<header class="band">
+  <p class="ser">動けない理由 2/3<span class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i></span></p>
+  <h1>なぜ、やりたいことが<br>浮かんでも、すぐ忘れるのか？</h1>
+  <p class="time">3分で読めます／今日の一歩つき</p>
+</header>
+<main><section class="sc" aria-label="こんなこと、ありませんか？">
+  <p class="lbl">こんなこと、ありませんか？</p>
+  <div class="card chk"><button type="button" class="ck" aria-pressed="false"><i aria-hidden="true"></i><span>お風呂やベッドで、<b>やりたいことを思いつく</b></span></button><button type="button" class="ck" aria-pressed="false"><i aria-hidden="true"></i><span>そのときは本気で<b>「明日やろう」</b>と思う</span></button><button type="button" class="ck" aria-pressed="false"><i aria-hidden="true"></i><span>次の日は、<b>仕事や家事</b>をしているうちに終わる</span></button></div>
+  <p class="hint">当てはまるものを、タップしてみてください</p>
+  <div class="conn" aria-hidden="true"><span>でも</span></div>
+  <div class="last"><p class="s">夜になって</p><p class="l2"><span class="lil">やるはずだったこと</span>を、<br>やっと<span class="lil">思い出す</span></p></div>
+</section>
+<section class="sc" aria-labelledby="h2a">
+  <h2 class="vt" id="h2a">なぜ、すぐ忘れるのか？</h2>
+  <p class="p">理由は、<span class="k">思い出す「合図」が決まっていない</span>からです。</p>
+  <div class="th"><p class="s">心理学では、これを</p><p class="b">展望的記憶</p><p class="d">これからやることを、覚えておく記憶</p><p class="who">記憶の心理学の研究テーマ（梅田・小谷津 1998 ほか）</p></div>
+  <p class="p">これからやることを思い出すには、2つの段階があります。</p>
+  <div class="two">
+    <div class="on"><em>ここが難しい</em><i>1</i><b>気づく</b><span>「何か、やることが<br>あった」</span></div>
+    <div><i>2</i><b>思い出す</b><span>「それは、<br>スクワットだった」</span></div>
+  </div>
+  <p class="p">難しいのは、①の「気づく」です。<span class="k">「いつか」「時間があるとき」には、気づくためのきっかけがありません</span>。だから、思いついたときは本気でも、次の日には消えてしまいます。</p>
+</section>
+<section class="sc" aria-labelledby="h2b">
+  <h2 class="vt" id="h2b">合図は、「時刻」より「出来事」</h2>
+  <p class="p">研究では、「何時になったら」という時刻の合図より、<span class="k">「〇〇したら」という出来事の合図</span>のほうが、思い出しやすいとされています。</p>
+  <div class="swap"><div class="sw"><div class="o"><small>時刻の合図</small>21時に、やる<em>気づきにくい</em></div><i aria-hidden="true"></i><div class="n"><small>出来事の合図</small>歯みがきのあと、やる<em>気づきやすい</em></div></div></div>
+  <p class="p s">時刻は、時計を見ていないと過ぎてしまいます。歯みがきは、毎日かならず起きる出来事です。</p>
+</section>
+<section class="sc" aria-labelledby="h2c">
+  <h2 class="vt" id="h2c">じゃあ、どうすればいい？</h2>
+  <p class="p">「もし〇〇したら、〇〇する」と、<span class="k">合図までセットで決めておきます</span>。</p>
+  <div class="th"><p class="s">心理学では、これを</p><p class="b">if-thenプラン</p><p class="d">「もし〇〇したら、〇〇する」と<br>先に決めておくこと（実行意図）</p><p class="who">提唱：ピーター・ゴルヴィツァー（ニューヨーク大学の心理学者）</p></div>
+  <p class="p">94の研究（8,000人以上）をまとめた分析では、if-thenプランは、目標の達成を<b>中〜大きく後押し</b>していました。運動でも、はっきり差が出ています。</p>
+  <figure class="card fig" style="margin-left:0;margin-right:0"><h3>運動した人の割合<small>大学生248人・2週間の研究（自分で記録）</small></h3><ul class="bars"><li class=""><span class="lb">運動のよさを学んだ人</span><span class="tr"><span class="bar" style="width:30.0%" role="img" aria-label="運動のよさを学んだ人：35%"></span><span class="v">35<small>%</small></span></span></li><li class="on"><span class="lb">＋「いつ・どこで」を書いた人</span><span class="tr"><span class="bar" style="width:78.0%" role="img" aria-label="＋「いつ・どこで」を書いた人：91%"></span><span class="v">91<small>%</small></span></span></li></ul><figcaption class="note">運動のよさを学ぶと、「やろう」という気持ちは強くなりました。それでも、運動した人ははっきり増えませんでした。大きく増えたのは、「いつ・どこで」まで書いた人です。</figcaption></figure>
+  <figure class="card fig" style="margin-left:0;margin-right:0"><h3>1週間に運動した時間<small>女性を対象にした研究・始めてから4週間後</small></h3><ul class="bars"><li class=""><span class="lb">運動の情報を受け取った人</span><span class="tr"><span class="bar" style="width:40.8%" role="img" aria-label="運動の情報を受け取った人：58分"></span><span class="v">58<small>分</small></span></span></li><li class="on"><span class="lb">＋理想と現実のセット＋合図</span><span class="tr"><span class="bar" style="width:78.0%" role="img" aria-label="＋理想と現実のセット＋合図：111分"></span><span class="v">111<small>分</small></span></span></li></ul><figcaption class="note">昨日の「ジャマするもの」と、今日の「合図」を組み合わせた方法です。運動する時間は、4ヶ月間、約2倍のままでした。</figcaption></figure>
+</section>
+<section class="step" aria-labelledby="st2">
+  <p class="tag">今日の一歩</p>
+  <h2 id="st2">合図を、1つ決めてください</h2>
+  <p class="p">毎日かならず起きる出来事を選びます。</p>
+  <div class="chips" role="group" aria-label="合図を選ぶ"><button type="button" class="cue-b" aria-pressed="true">歯みがきが終わったら</button><button type="button" class="cue-b" aria-pressed="false">家に帰って、カバンを置いたら</button><button type="button" class="cue-b" aria-pressed="false">お風呂から出たら</button><button type="button" class="cue-b" aria-pressed="false">朝、顔を洗ったら</button><button type="button" class="cue-b" aria-pressed="false" data-own="1">自分で書く</button></div>
+  <label class="fld" id="ownw" hidden><span>合図（〇〇したら）</span><input id="own" type="text" autocomplete="off" placeholder="例：駅から家に着いたら"></label>
+  <p class="say2" aria-live="polite">もし <span class="cue" id="cue">歯みがきが終わったら</span>、<br>スクワットを1回する。</p>
+  <a class="btn-line" id="send2" href="#">LINEで送る<span aria-hidden="true">▶</span></a>
+  <p class="note">押すと、この1文が入った状態でLINEのトークが開きます。最後に「送信」を押してください。</p>
+</section>
+<nav class="series" aria-label="動けない理由（全3回）"><p>動けない理由（全3回）</p><ol><li class=""><a href="why-stuck-1.html"><i>1</i>目標は、なぜすぐ消える？</a></li><li class="on"><a href="why-stuck-2.html" aria-current="page"><i>2</i>やりたいことを、なぜ忘れる？<em>いま読んでいる</em></a></li><li class=""><a href="why-stuck-3.html"><i>3</i>わかっていても、なぜ動けない？</a></li></ol></nav>
+<section class="consult" aria-label="30分の無料面談">
+  <p class="consult__eyebrow">一人だと続くか不安な人へ</p>
+  <p class="consult__lead">あなたの16週間を、<br><em>30分で一緒に組み立てます</em>。</p>
+  <p class="consult__sub">動けない理由は、人それぞれです。今のトレーニングと目標を聞いて、何から始めるかを一緒に決めます。</p>
+  <ul class="consult__limit">
+    <li>第1期モニター <strong>先着5名</strong></li>
+    <li>Google Meet・<strong>30分</strong></li>
+    <li>友だち追加から<strong>11日目</strong>まで</li>
+  </ul>
+  <a class="consult__btn" href="https://line.me/R/oaMessage/%40228naeny/?%E9%9D%A2%E8%AB%87%E5%B8%8C%E6%9C%9B">LINEで「面談希望」と送る<span aria-hidden="true">▶</span></a>
+  <p class="consult__note">オンライン（Google Meet）／30分／無料</p>
+</section>
+<section class="refs" aria-labelledby="rf"><h2 id="rf">参考にした研究</h2><ol><li><a href="https://www.jstage.jst.go.jp/article/jjpsy1926/69/4/69_4_317/_article/-char/ja" rel="noopener">梅田聡・小谷津孝明：展望的記憶研究の理論的考察（気づく・思い出すの2段階）</a><span>心理学研究. 1998;69(4):317-333</span></li><li><a href="https://senshu-u.repo.nii.ac.jp/record/2000555/files/1071_0014_05.pdf" rel="noopener">展望記憶の研究紹介（時刻の合図は、出来事の合図より難しい）</a><span>専修大学 学術リポジトリ</span></li><li><a href="https://doi.org/10.1016/S0065-2601(06)38002-1" rel="noopener">Gollwitzer &amp; Sheeran：if-thenプランの94の研究のまとめ</a><span>Advances in Experimental Social Psychology. 2006;38:69-119</span></li><li><a href="https://doi.org/10.1348/135910702169420" rel="noopener">Milne, Orbell, Sheeran：運動のよさを学ぶ＋「いつ・どこで」を書く</a><span>British Journal of Health Psychology. 2002;7(2):163-184</span></li><li><a href="https://doi.org/10.1016/j.amepre.2008.09.021" rel="noopener">Stadler, Oettingen, Gollwitzer：理想と現実のセット＋合図で、女性の運動が増えた</a><span>American Journal of Preventive Medicine. 2009;36(1):29-34</span></li></ol></section><footer>
+  <p>理学療法士 いどむ｜4ヶ月プログラムの資料</p>
+  <p>※痛みやしびれがあるときは中止して、医療機関に相談してください。効果には個人差があります。</p>
+</footer>
+</main>
+</div>
+<script>
+// 当てはまるチェック・選ぶボタン（押すたびに切り替え）
+document.querySelectorAll('.ck').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});});
+var OA='https://line.me/R/oaMessage/%40228naeny/?';
+var bs=[].slice.call(document.querySelectorAll('.cue-b')),cue=document.getElementById('cue'),ow=document.getElementById('ownw'),own=document.getElementById('own'),a2=document.getElementById('send2');
+function cur(){var on=bs.filter(function(b){return b.getAttribute('aria-pressed')==='true';})[0];if(!on)return '';if(on.dataset.own)return own.value.trim()||'〇〇したら';return on.textContent;}
+function u2(){var c=cur();cue.textContent=c;a2.href=OA+encodeURIComponent('もし'+c+'、スクワットを1回する。');}
+bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});ow.hidden=!b.dataset.own;if(b.dataset.own)own.focus();u2();});});
+own.addEventListener('input',u2);u2();
+
+</script>
+</body>
+</html>
